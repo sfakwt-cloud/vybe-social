@@ -1,0 +1,54 @@
+name: Daily post
+on:
+  schedule:
+    - cron: '30 16 * * *'   # 19:30 Kuwait time
+  workflow_dispatch:
+    inputs:
+      date: {description: 'Date to post (YYYY-MM-DD), blank = today in Kuwait', required: false}
+      dry_run: {description: 'Build only, post nothing', type: boolean, default: true}
+permissions:
+  contents: write
+concurrency: daily-post
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+      - run: pip install -q -r requirements.txt
+      - name: Pick date
+        id: d
+        run: echo "date=${{ inputs.date || '' }}" >> $GITHUB_OUTPUT
+      - name: Build media and captions
+        run: |
+          D="${{ steps.d.outputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Kuwait date +%F)
+          echo "DATE=$D" >> $GITHUB_ENV
+          python build.py "$D"
+          test -f "out/$D/post.json" || { echo "Nothing planned for $D"; echo "SKIP=1" >> $GITHUB_ENV; }
+      - name: Host media on GitHub Pages
+        if: env.SKIP != '1'
+        run: |
+          git config user.name vybe-bot; git config user.email vybe-bot@users.noreply.github.com
+          git fetch -q --depth 1 origin gh-pages
+          git worktree add -q /tmp/pages origin/gh-pages
+          mkdir -p /tmp/pages/out && cp -r out/$DATE /tmp/pages/out/
+          cd /tmp/pages && git add out/$DATE && git commit -qm "media $DATE" && git push -q origin HEAD:gh-pages
+          for i in $(seq 1 30); do curl -sfI "${{ vars.MEDIA_BASE_URL }}/out/$DATE/post.json" >/dev/null && break; sleep 10; done
+      - name: Publish
+        if: env.SKIP != '1'
+        env:
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+        run: python publish.py "$DATE"
+      - name: Save refreshed tokens
+        if: always() && hashFiles('tokens.out') != ''
+        env: {GH_TOKEN: '${{ secrets.GH_PAT }}'}
+        run: |
+          python -c "import json;[print(k,v) for k,v in json.load(open('tokens.out')).items()]" | while read k v; do gh secret set "$k" --body "$v"; done

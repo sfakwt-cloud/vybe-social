@@ -1,0 +1,229 @@
+{
+ "brand": {
+  "name": "Vybe",
+  "instagram": "@wearvybe.kw",
+  "tiktok": "@wearvybe.kw",
+  "whatsapp": "96569681878",
+  "currency": "KWD",
+  "lower_combo_price": 2.99,
+  "free_delivery_over": 20
+ },
+ "products": [
+  {
+   "id": "calm-hoodie",
+   "name": "Calm Hoodie",
+   "name_ar": "هودي Calm",
+   "price": 6.99,
+   "images": [
+    "calm",
+    "calm_design",
+    "calm_sleeve",
+    "calm_neck",
+    "calm_fabric"
+   ],
+   "desc": "Soft off-white fleece with a small script print at the chest.",
+   "color": "Off white",
+   "tag": "New"
+  },
+  {
+   "id": "via-milano-hoodie",
+   "name": "Via Milano Hoodie",
+   "name_ar": "هودي Via Milano",
+   "price": 6.99,
+   "images": [
+    "via",
+    "via_design",
+    "via_sleeve",
+    "via_neck",
+    "via_fabric"
+   ],
+   "desc": "Deep plum hoodie with a small Via Milano chest print.",
+   "color": "Plum",
+   "tag": "New"
+  },
+  {
+   "id": "paris-hoodie",
+   "name": "Paris Hoodie",
+   "name_ar": "هودي Paris",
+   "price": 6.99,
+   "images": [
+    "paris",
+    "paris_design",
+    "paris_sleeve",
+    "paris_neck",
+    "paris_fabric"
+   ],
+   "desc": "Black hoodie with a minimal Paris, France chest print.",
+   "color": "Black",
+   "tag": null
+  },
+  {
+   "id": "vintage-vibes-hoodie",
+   "name": "Vintage Vibes Hoodie",
+   "name_ar": "هودي Vintage Vibes",
+   "price": 7.99,
+   "images": [
+    "vintage",
+    "vintageBack",
+    "v_fdesign",
+    "v_bdesign",
+    "v_sleeve",
+    "v_neck",
+    "v_fabric"
+   ],
+   "desc": "Warm brown hoodie with a full Vintage Vibes Royal Club crest on the back.",
+   "color": "Brown",
+   "tag": null
+  },
+  {
+   "id": "plain-black-hoodie",
+   "name": "Plain Black Hoodie",
+   "name_ar": "هودي سادة أسود",
+   "price": 4.99,
+   "images": [
+    "pl_black_f",
+    "pl_black_sleeve",
+    "pl_black_neck",
+    "pl_black_fabric"
+   ],
+   "desc": "A plain black hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Black",
+   "tag": null
+  },
+  {
+   "id": "plain-white-hoodie",
+   "name": "Plain White Hoodie",
+   "name_ar": "هودي سادة أبيض",
+   "price": 4.99,
+   "images": [
+    "pl_white_f",
+    "pl_white_sleeve",
+    "pl_white_neck",
+    "pl_white_fabric"
+   ],
+   "desc": "A plain white hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "White",
+   "tag": null
+  },
+  {
+   "id": "plain-off-white-hoodie",
+   "name": "Plain Off White Hoodie",
+   "name_ar": "هودي سادة أوف وايت",
+   "price": 4.99,
+   "images": [
+    "pl_off_white_f",
+    "pl_off_white_sleeve",
+    "pl_off_white_neck",
+    "pl_off_white_fabric"
+   ],
+   "desc": "A plain off white hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Off White",
+   "tag": null
+  },
+  {
+   "id": "plain-pink-hoodie",
+   "name": "Plain Pink Hoodie",
+   "name_ar": "هودي سادة وردي",
+   "price": 4.99,
+   "images": [
+    "pl_pink_f",
+    "pl_pink_sleeve",
+    "pl_pink_neck",
+    "pl_pink_fabric"
+   ],
+   "desc": "A plain pink hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Pink",
+   "tag": null
+  },
+  {
+   "id": "plain-green-hoodie",
+   "name": "Plain Green Hoodie",
+   "name_ar": "هودي سادة أخضر",
+   "price": 4.99,
+   "images": [
+    "pl_green_f",
+    "pl_green_sleeve",
+    "pl_green_neck",
+    "pl_green_fabric"
+   ],
+   "desc": "A plain green hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Green",
+   "tag": null
+  },
+  {
+   "id": "plain-red-hoodie",
+   "name": "Plain Red Hoodie",
+   "name_ar": "هودي سادة أحمر",
+   "price": 4.99,
+   "images": [
+    "pl_red_f",
+    "pl_red_sleeve",
+    "pl_red_neck",
+    "pl_red_fabric"
+   ],
+   "desc": "A plain red hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Red",
+   "tag": null
+  },
+  {
+   "id": "plain-navy-hoodie",
+   "name": "Plain Navy Hoodie",
+   "name_ar": "هودي سادة كحلي",
+   "price": 4.99,
+   "images": [
+    "pl_navy_f",
+    "pl_navy_sleeve",
+    "pl_navy_neck",
+    "pl_navy_fabric"
+   ],
+   "desc": "A plain navy hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Navy",
+   "tag": null
+  },
+  {
+   "id": "plain-grey-hoodie",
+   "name": "Plain Grey Hoodie",
+   "name_ar": "هودي سادة رمادي",
+   "price": 4.99,
+   "images": [
+    "pl_grey_f",
+    "pl_grey_sleeve",
+    "pl_grey_neck",
+    "pl_grey_fabric"
+   ],
+   "desc": "A plain grey hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Grey",
+   "tag": null
+  },
+  {
+   "id": "plain-brown-hoodie",
+   "name": "Plain Brown Hoodie",
+   "name_ar": "هودي سادة بني",
+   "price": 4.99,
+   "images": [
+    "pl_brown_f",
+    "pl_brown_sleeve",
+    "pl_brown_neck",
+    "pl_brown_fabric"
+   ],
+   "desc": "A plain brown hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Brown",
+   "tag": null
+  },
+  {
+   "id": "plain-beige-hoodie",
+   "name": "Plain Beige Hoodie",
+   "name_ar": "هودي سادة بيج",
+   "price": 4.99,
+   "images": [
+    "pl_beige_f",
+    "pl_beige_sleeve",
+    "pl_beige_neck",
+    "pl_beige_fabric"
+   ],
+   "desc": "A plain beige hoodie with no print. Soft brushed fleece and a relaxed fit.",
+   "color": "Beige",
+   "tag": null
+  }
+ ]
+}
