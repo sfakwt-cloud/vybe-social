@@ -186,10 +186,16 @@ def video(p, hook, hook_ar, out, secs_per=2.2):
     d.text((W // 2, 1180), 'WHATSAPP +965 6968 1878', font=font('bodyb', 40), fill=PAPER, anchor='mm')
     d.text((W // 2, 1330), 'Delivery across Kuwait · KNET · Cash on delivery', font=font('body', 32), fill=MUTED, anchor='mm')
     pth = os.path.join(tmp, 'end.png'); im.save(pth); cards.append(pth)
+    return cards_to_video(cards, out, secs_per)
 
+
+def cards_to_video(cards, out, secs_per=2.2):
+    """Ken-burns each still card (the last one is held 0.6 s longer), crossfade, add a silent audio track."""
+    W, H = 1080, 1920
+    tmp = tempfile.mkdtemp()
     fps, parts = 30, []
     for i, c in enumerate(cards):
-        dur = secs_per + (0.6 if c.endswith('end.png') else 0)
+        dur = secs_per + (0.6 if i == len(cards) - 1 else 0)
         n = int(dur * fps)
         zoom = "min(zoom+0.0009,1.08)" if i % 2 == 0 else "if(eq(on,0),1.08,max(zoom-0.0009,1))"
         seg = os.path.join(tmp, f'seg{i}.mp4')
