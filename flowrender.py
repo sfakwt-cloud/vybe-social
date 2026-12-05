@@ -53,7 +53,7 @@ def cta_slide(product_line, out):
     d.text((60, 520), 'ORDER', font=font('head', 110), fill=TERRA)
     ar_draw(d, (W - 60, 690), 'اطلب الحين عبر الواتساب', 52, PAPER)
     y = 810
-    for r in [product_line, 'Matching lower +2.99 KWD', 'Delivery across Kuwait', 'KNET · Cash on delivery']:
+    for r in [product_line, 'Matching lower 3.99 KWD', 'Delivery across Kuwait', 'Order and pay on WhatsApp']:
         d.text((60, y), r, font=font('body', 36), fill='#D9D5CB'); y += 62
     pill(d, 60, H - 150, WA, font('bodyb', 32), TERRA, '#FFFFFF', pad=(28, 18))
     im.save(out, quality=93)
@@ -69,7 +69,7 @@ def end_card(title, price, path):
     ar_draw(d, (W // 2, 1040), 'اطلب عبر الواتساب · توصيل لكل الكويت', 46, INK, anchor='mm')
     d.rounded_rectangle([140, 1160, W - 140, 1280], 20, fill=INK)
     d.text((W // 2, 1220), 'WHATSAPP +965 6968 1878', font=font('bodyb', 40), fill=PAPER, anchor='mm')
-    d.text((W // 2, 1370), 'Delivery across Kuwait · KNET · Cash on delivery', font=font('body', 32), fill=MUTED, anchor='mm')
+    d.text((W // 2, 1370), 'Delivery across Kuwait · Order on WhatsApp', font=font('body', 32), fill=MUTED, anchor='mm')
     im.save(path)
     return path
 

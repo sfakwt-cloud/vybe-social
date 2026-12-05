@@ -136,7 +136,7 @@ def carousel(p, headline, headline_ar, out_dir, n=4):
     d.text((60, 420), 'HOW TO', font=font('head', 110), fill=PAPER)
     d.text((60, 540), 'ORDER', font=font('head', 110), fill=TERRA)
     ar_draw(d, (W - 60, 700), 'اطلب الحين عبر الواتساب', 52, PAPER)
-    rows = [f"{p['name']}  ·  {price_text(p)}", 'Matching lower +2.99 KWD', 'Delivery across Kuwait', 'KNET · Cash on delivery']
+    rows = [f"{p['name']}  ·  {price_text(p)}", 'Matching lower 3.99 KWD', 'Delivery across Kuwait', 'Order and pay on WhatsApp']
     y = 820
     for r in rows:
         d.text((60, y), r, font=font('body', 36), fill='#D9D5CB'); y += 62
@@ -184,7 +184,7 @@ def video(p, hook, hook_ar, out, secs_per=2.2):
     ar_draw(d, (W // 2, 1000), 'اطلب عبر الواتساب · توصيل لكل الكويت', 46, INK, anchor='mm')
     d.rounded_rectangle([140, 1120, W - 140, 1240], 20, fill=INK)
     d.text((W // 2, 1180), 'WHATSAPP +965 6968 1878', font=font('bodyb', 40), fill=PAPER, anchor='mm')
-    d.text((W // 2, 1330), 'Delivery across Kuwait · KNET · Cash on delivery', font=font('body', 32), fill=MUTED, anchor='mm')
+    d.text((W // 2, 1330), 'Delivery across Kuwait · Order on WhatsApp', font=font('body', 32), fill=MUTED, anchor='mm')
     pth = os.path.join(tmp, 'end.png'); im.save(pth); cards.append(pth)
     return cards_to_video(cards, out, secs_per)
 
