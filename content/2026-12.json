@@ -1,76 +1,487 @@
 {
- "note": "One entry per day. ig_format: single | carousel | reel. TikTok always gets the video. Times are Kuwait time (UTC+3).",
+ "note": "One entry per day. ig_format: single | carousel | reel. TikTok always gets a video. images = Flow shots in flow/ (first image is the cover), video = Flow clip in flow/videos/, tt_images = TikTok slideshow photos when there is no clip. Posted 19:30 Kuwait time.",
  "post_time_kw": "19:30",
  "days": [
-  {"date": "2026-12-08", "product": "via-milano-hoodie", "ig_format": "reel",
-   "headline": "Plum season is here", "headline_ar": "موسم البلم وصل",
-   "hook": "The hoodie everyone asks about", "hook_ar": "الهودي اللي الكل يسأل عنه",
-   "caption": "Deep plum, heavy fleece, a small Via Milano print. Winter in Kuwait just got an upgrade.",
-   "caption_ar": "لون بلم غامق، قماش ثقيل، وطبعة Via Milano صغيرة. شتاء الكويت صار أحلى."},
-  {"date": "2026-12-09", "product": "plain-black-hoodie", "ig_format": "single",
-   "headline": "The one you'll live in", "headline_ar": "الهودي اللي ما راح تفصخه",
-   "hook": "4.99 KWD for this?", "hook_ar": "بـ ٤.٩٩ د.ك بس؟",
-   "caption": "No print, no noise. Just a heavyweight black hoodie that goes with everything you own.",
-   "caption_ar": "بدون طبعة وبدون زحمة. هودي أسود ثقيل يمشي مع كل شي عندك."},
-  {"date": "2026-12-10", "product": "vintage-vibes-hoodie", "ig_format": "carousel",
-   "headline": "Wait for the back", "headline_ar": "انتظر تشوف الظهر",
-   "hook": "Wait for the back", "hook_ar": "انتظر لين تشوف الظهر",
-   "caption": "Warm brown with a script on the chest and the full Vintage Vibes Royal Club crest on the back. Swipe to see it.",
-   "caption_ar": "بني دافي مع كتابة على الصدر وشعار Vintage Vibes Royal Club كامل على الظهر. اسحب وشوف."},
-  {"date": "2026-12-11", "product": "calm-hoodie", "ig_format": "single",
-   "headline": "Stay calm. Stay cozy.", "headline_ar": "خلك رايق ودافي",
-   "hook": "Off-white never misses", "hook_ar": "الأوف وايت ما يخيب",
-   "caption": "Soft off-white fleece with a small script print. Clean, quiet and easy to wear every day.",
-   "caption_ar": "أوف وايت ناعم مع طبعة صغيرة. بسيط ورايق ويناسب كل يوم."},
-  {"date": "2026-12-12", "product": "paris-hoodie", "ig_format": "reel",
-   "headline": "Paris, worn in Kuwait", "headline_ar": "باريس بس بالكويت",
-   "hook": "Minimal. Black. Paris.", "hook_ar": "بسيط. أسود. باريس.",
-   "caption": "Black hoodie with a minimal Paris, France chest print. The simple piece that goes with everything.",
-   "caption_ar": "هودي أسود مع طبعة Paris بسيطة على الصدر. القطعة اللي تمشي مع كل شي."},
-  {"date": "2026-12-13", "product": "plain-beige-hoodie", "ig_format": "carousel",
-   "headline": "Beige, but make it heavy", "headline_ar": "بيج بس ثقيل",
-   "hook": "The softest hoodie in Kuwait?", "hook_ar": "أنعم هودي بالكويت؟",
-   "caption": "Plain beige, brushed fleece, relaxed fit. Add the matching lower for 2.99 KWD.",
-   "caption_ar": "بيج سادة، قماش ناعم من الداخل، وقصة واسعة. أضف البنطلون المطابق بـ ٢.٩٩ د.ك."},
-  {"date": "2026-12-14", "product": "plain-green-hoodie", "ig_format": "single",
-   "headline": "Green light for winter", "headline_ar": "الشتا بدا بالأخضر",
-   "hook": "This green hits different", "hook_ar": "هالأخضر غير",
-   "caption": "A plain green hoodie with no print. Soft brushed fleece and an oversized fit.",
-   "caption_ar": "هودي أخضر سادة بدون طبعة. قماش ناعم وقصة أوفر سايز."},
-  {"date": "2026-12-15", "product": "plain-pink-hoodie", "ig_format": "reel",
-   "headline": "Pink, the heavyweight way", "headline_ar": "وردي بس بثقل",
-   "hook": "Pink hoodie season", "hook_ar": "موسم الهودي الوردي",
-   "caption": "Plain pink, heavyweight fleece, relaxed fit. Pair it with the matching lower.",
-   "caption_ar": "وردي سادة، قماش ثقيل، قصة مريحة. نسقه مع البنطلون المطابق."},
-  {"date": "2026-12-16", "product": "plain-navy-hoodie", "ig_format": "carousel",
-   "headline": "Navy goes with everything", "headline_ar": "الكحلي يمشي مع كل شي",
-   "hook": "Your new everyday hoodie", "hook_ar": "هوديك اليومي الجديد",
-   "caption": "Plain navy, no print. Swipe for the cuffs, the hood and the fleece up close.",
-   "caption_ar": "كحلي سادة بدون طبعة. اسحب وشوف الأكمام والكابيشن والقماش من قريب."},
-  {"date": "2026-12-17", "product": "plain-red-hoodie", "ig_format": "single",
-   "headline": "Turn heads in red", "headline_ar": "خل الكل يلتفت",
-   "hook": "Bold enough?", "hook_ar": "جريء بما فيه الكفاية؟",
-   "caption": "A plain red hoodie for the days you want to be seen. Heavy fleece, oversized fit.",
-   "caption_ar": "هودي أحمر سادة للأيام اللي تبي الكل يشوفك فيها. قماش ثقيل وقصة أوفر سايز."},
-  {"date": "2026-12-18", "product": "plain-grey-hoodie", "ig_format": "reel",
-   "headline": "Grey never gets old", "headline_ar": "الرمادي ما يقدم",
-   "hook": "The hoodie that goes with everything", "hook_ar": "الهودي اللي يمشي مع كل شي",
-   "caption": "Plain grey, brushed fleece, roomy hood. The easiest thing you'll put on all winter.",
-   "caption_ar": "رمادي سادة، قماش ناعم، وكابيشن واسع. أسهل لبس بتلبسه هالشتا."},
-  {"date": "2026-12-19", "product": "plain-off-white-hoodie", "ig_format": "carousel",
-   "headline": "Clean off-white", "headline_ar": "أوف وايت نظيف",
-   "hook": "Soft. Clean. Off-white.", "hook_ar": "ناعم. نظيف. أوف وايت.",
-   "caption": "Plain off-white with no print. Swipe to see the details up close.",
-   "caption_ar": "أوف وايت سادة بدون طبعة. اسحب وشوف التفاصيل من قريب."},
-  {"date": "2026-12-20", "product": "plain-brown-hoodie", "ig_format": "single",
-   "headline": "Brown is the new black", "headline_ar": "البني هو الأسود الجديد",
-   "hook": "Brown is the new black", "hook_ar": "البني هو الأسود الجديد",
-   "caption": "A warm plain brown hoodie. Heavy fleece, relaxed fit, matching lower available.",
-   "caption_ar": "هودي بني دافي سادة. قماش ثقيل وقصة مريحة والبنطلون المطابق متوفر."},
-  {"date": "2026-12-21", "product": "plain-white-hoodie", "ig_format": "reel",
-   "headline": "Crisp white, heavy fleece", "headline_ar": "أبيض نقي وقماش ثقيل",
-   "hook": "A white hoodie done right", "hook_ar": "الهودي الأبيض صح",
-   "caption": "Plain white, heavyweight and soft inside. The base of every winter fit.",
-   "caption_ar": "أبيض سادة، ثقيل وناعم من الداخل. أساس كل لبسة بالشتا."}
+  {
+   "date": "2026-12-06",
+   "product": "via-milano-hoodie",
+   "ig_format": "reel",
+   "headline": "Plum season is here",
+   "headline_ar": "موسم البلم وصل",
+   "hook": "The hoodie everyone asks about",
+   "hook_ar": "الهودي اللي الكل يسأل عنه",
+   "caption": "Deep plum, heavy fleece and a small Via Milano print. Your new coffee-run hoodie.",
+   "caption_ar": "لون بلم غامق، قماش ثقيل وطبعة Via Milano صغيرة. هودي طلعات القهوة الجديد.",
+   "images": [
+    "photos/via-cafe-1"
+   ],
+   "video": "via-cafe"
+  },
+  {
+   "date": "2026-12-07",
+   "product": "plain-red-hoodie",
+   "ig_format": "carousel",
+   "headline": "Pick your colour",
+   "headline_ar": "اختار لونك",
+   "hook": "10 colours. 4.99 KWD each.",
+   "hook_ar": "١٠ ألوان بـ ٤٫٩٩ د.ك",
+   "caption": "Red, green, pink, navy, brown, black, beige and more. Same heavyweight fleece, same 4.99 KWD. Swipe and pick yours.",
+   "caption_ar": "أحمر، أخضر، وردي، كحلي، بني، أسود، بيج وغيرها. نفس القماش الثقيل ونفس السعر ٤٫٩٩ د.ك. اسحب واختار لونك.",
+   "images": [
+    "flatlays/flatlay-red-1",
+    "flatlays/flatlay-green-1",
+    "flatlays/flatlay-pink-1",
+    "flatlays/flatlay-navy-1",
+    "flatlays/flatlay-brown-1",
+    "flatlays/flatlay-black-1",
+    "flatlays/flatlay-beige-1"
+   ],
+   "price": "4.99 KWD",
+   "price_line": "Plain hoodies · 10 colours · 4.99 KWD each"
+  },
+  {
+   "date": "2026-12-08",
+   "product": "vintage-vibes-hoodie",
+   "ig_format": "carousel",
+   "headline": "Front or back?",
+   "headline_ar": "من قدام ولا من ورا؟",
+   "hook": "Front or back? You choose.",
+   "hook_ar": "قدام ولا ورا؟ انت اختار",
+   "caption": "Script on the chest, the full Royal Club crest on the back. Spotted in the old souq. Swipe to see both sides.",
+   "caption_ar": "كتابة على الصدر وشعار Royal Club كامل على الظهر. بالسوق القديم. اسحب وشوف الجهتين.",
+   "images": [
+    "photos/vintage-front-souq-car-1",
+    "flatlays/flatlay-vintage-front-1",
+    "flatlays/flatlay-vintage-back-1"
+   ],
+   "tt_images": [
+    "photos/vintage-front-souq-car-1",
+    "photos/vintage-front-souq-car-2",
+    "flatlays/flatlay-vintage-front-1",
+    "flatlays/flatlay-vintage-back-2"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "product": "plain-green-hoodie",
+   "ig_format": "single",
+   "headline": "Karak and green",
+   "headline_ar": "كرك وأخضر",
+   "hook": "Green hoodie, karak in hand",
+   "hook_ar": "هودي أخضر وكرك باليد",
+   "caption": "Soft sage green for slow evenings in the park. Plain, heavy and easy to wear.",
+   "caption_ar": "أخضر هادي لأمسيات الحديقة. سادة وثقيل وسهل تلبسه.",
+   "images": [
+    "photos/green-park-karak-1"
+   ],
+   "tt_images": [
+    "photos/green-park-karak-1",
+    "photos/green-park-karak-2",
+    "flatlays/flatlay-green-1",
+    "flatlays/flatlay-green-2"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "product": "calm-hoodie",
+   "ig_format": "reel",
+   "headline": "Stay calm. Stay cozy.",
+   "headline_ar": "خلك رايق ودافي",
+   "hook": "Golden hour in Calm",
+   "hook_ar": "الغروب بهودي Calm",
+   "caption": "Off-white fleece with a small Calm script. Made for golden hour.",
+   "caption_ar": "أوف وايت ناعم مع كلمة Calm صغيرة. مصنوع لوقت الغروب.",
+   "images": [
+    "photos/calm-sunny-wall-1"
+   ],
+   "video": "calm-golden-hour"
+  },
+  {
+   "date": "2026-12-11",
+   "product": "paris-hoodie",
+   "ig_format": "carousel",
+   "headline": "Paris nights in Kuwait",
+   "headline_ar": "ليالي باريس بالكويت",
+   "hook": "Rooftop, friends, Paris print",
+   "hook_ar": "سطح وربع وطبعة باريس",
+   "caption": "Black hoodie, minimal Paris print, good company. Swipe for the details.",
+   "caption_ar": "هودي أسود وطبعة Paris بسيطة ووناسة مع الربع. اسحب وشوف التفاصيل.",
+   "images": [
+    "photos/paris-rooftop-friends-1",
+    "flatlays/flatlay-paris-1",
+    "photos/paris-rooftop-friends-2"
+   ],
+   "tt_images": [
+    "photos/paris-rooftop-friends-1",
+    "photos/paris-rooftop-friends-2",
+    "flatlays/flatlay-paris-2"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "product": "plain-pink-hoodie",
+   "ig_format": "single",
+   "headline": "Soft pink, soft weekend",
+   "headline_ar": "وردي ناعم لويكند ناعم",
+   "hook": "Pink hoodie. 4.99 KWD.",
+   "hook_ar": "هودي وردي بـ ٤٫٩٩ د.ك",
+   "caption": "Soft pink fleece with white trousers and fresh sneakers. Weekend sorted.",
+   "caption_ar": "وردي ناعم مع بنطلون أبيض وجوتي نظيف. الويكند تمام.",
+   "images": [
+    "flatlays/flatlay-pink-2"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-pink-1",
+    "flatlays/flatlay-pink-2"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "product": "plain-black-hoodie",
+   "ig_format": "reel",
+   "headline": "The one you live in",
+   "headline_ar": "الهودي اللي ما تفصخه",
+   "hook": "4.99 KWD for this?",
+   "hook_ar": "بـ ٤٫٩٩ د.ك بس؟",
+   "caption": "No print, no noise. A heavyweight black hoodie that goes with everything you own.",
+   "caption_ar": "بدون طبعة وبدون زحمة. هودي أسود ثقيل يمشي مع كل شي عندك.",
+   "images": [
+    "photos/black-studio-1"
+   ],
+   "video": "black-studio"
+  },
+  {
+   "date": "2026-12-14",
+   "product": "via-milano-hoodie",
+   "ig_format": "carousel",
+   "headline": "Look closer",
+   "headline_ar": "قرّب وشوف",
+   "hook": "The details on Via Milano",
+   "hook_ar": "تفاصيل Via Milano",
+   "caption": "Embroidered-look Via Milano print, thick drawcords and a deep plum colour that changes in the light.",
+   "caption_ar": "طبعة Via Milano وحبال سميكة ولون بلم يتغير مع الضو.",
+   "images": [
+    "photos/via-closeup-1",
+    "photos/via-cafe-2",
+    "flatlays/flatlay-via-milano-1"
+   ],
+   "tt_images": [
+    "photos/via-closeup-1",
+    "photos/via-closeup-2",
+    "flatlays/flatlay-via-milano-2"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "product": "plain-navy-hoodie",
+   "ig_format": "single",
+   "headline": "Navy goes with everything",
+   "headline_ar": "الكحلي يمشي مع كل شي",
+   "hook": "The most underrated colour",
+   "hook_ar": "أكثر لون مظلوم",
+   "caption": "Navy with beige trousers and white sneakers. Easy and sharp.",
+   "caption_ar": "كحلي مع بنطلون بيج وجوتي أبيض. سهل وأنيق.",
+   "images": [
+    "flatlays/flatlay-navy-2"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-navy-1",
+    "flatlays/flatlay-navy-2"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "product": "plain-black-hoodie",
+   "ig_format": "single",
+   "headline": "Night drive fit",
+   "headline_ar": "لبس طلعة الليل",
+   "hook": "Night drive fit",
+   "hook_ar": "لبس مشوار الليل",
+   "caption": "All black, hood up, city lights outside. Plain black hoodie, 4.99 KWD.",
+   "caption_ar": "أسود كامل والكابيشن فوق وأنوار المدينة برا. هودي أسود سادة بـ ٤٫٩٩ د.ك.",
+   "images": [
+    "photos/black-woman-car-night-1"
+   ],
+   "tt_images": [
+    "photos/black-woman-car-night-1",
+    "photos/black-woman-car-night-2",
+    "flatlays/flatlay-black-1"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "product": "paris-hoodie",
+   "ig_format": "reel",
+   "headline": "Paris, worn in Kuwait",
+   "headline_ar": "باريس بس بالكويت",
+   "hook": "Minimal. Black. Paris.",
+   "hook_ar": "بسيط. أسود. باريس.",
+   "caption": "Evening on the Corniche in the Paris hoodie. Black, minimal, easy.",
+   "caption_ar": "مسا على الكورنيش بهودي Paris. أسود وبسيط ومريح.",
+   "images": [
+    "photos/paris-corniche-1"
+   ],
+   "video": "paris-corniche"
+  },
+  {
+   "date": "2026-12-18",
+   "product": "plain-white-hoodie",
+   "ig_format": "carousel",
+   "headline": "The neutrals",
+   "headline_ar": "الألوان الهادية",
+   "hook": "White, off-white, beige or grey?",
+   "hook_ar": "أبيض، أوف وايت، بيج ولا رمادي؟",
+   "caption": "Four quiet colours that go with everything. Which one is yours?",
+   "caption_ar": "أربع ألوان هادية تمشي مع كل شي. أي واحد لك؟",
+   "images": [
+    "flatlays/flatlay-white-1",
+    "flatlays/flatlay-offwhite-1",
+    "flatlays/flatlay-beige-2",
+    "flatlays/flatlay-grey-1"
+   ],
+   "price": "4.99 KWD",
+   "price_line": "Plain hoodies · 10 colours · 4.99 KWD each"
+  },
+  {
+   "date": "2026-12-19",
+   "product": "calm-hoodie",
+   "ig_format": "carousel",
+   "headline": "Calm, in every light",
+   "headline_ar": "Calm بكل ضو",
+   "hook": "Calm hoodie, three ways",
+   "hook_ar": "هودي Calm بثلاث طرق",
+   "caption": "On a sunny wall, folded on linen, styled with denim. Same Calm hoodie. Swipe.",
+   "caption_ar": "على جدار مشمس، مطوي على قماش، ومع جينز. نفس هودي Calm. اسحب.",
+   "images": [
+    "photos/calm-sunny-wall-1",
+    "photos/calm-flatlay-1",
+    "flatlays/flatlay-calm-2"
+   ],
+   "tt_images": [
+    "photos/calm-sunny-wall-2",
+    "photos/calm-flatlay-2",
+    "flatlays/flatlay-calm-1"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "product": "vintage-vibes-hoodie",
+   "ig_format": "reel",
+   "headline": "Desert sunset, Vintage Vibes",
+   "headline_ar": "غروب البر بـ Vintage Vibes",
+   "hook": "Wait for the back",
+   "hook_ar": "انتظر لين تشوف الظهر",
+   "caption": "Brown hoodie, full Royal Club crest on the back, desert at sunset.",
+   "caption_ar": "هودي بني وشعار Royal Club كامل على الظهر وغروب البر.",
+   "images": [
+    "photos/vintage-back-desert-sunset"
+   ],
+   "video": "vintage-desert-sunset"
+  },
+  {
+   "date": "2026-12-21",
+   "product": "plain-red-hoodie",
+   "ig_format": "single",
+   "headline": "Red never whispers",
+   "headline_ar": "الأحمر ما يسكت",
+   "hook": "Bold colour, 4.99 KWD",
+   "hook_ar": "لون جريء بـ ٤٫٩٩ د.ك",
+   "caption": "Deep red fleece with black jeans and white sneakers. Loud in the best way.",
+   "caption_ar": "أحمر غامق مع جينز أسود وجوتي أبيض. يلفت النظر بأحلى طريقة.",
+   "images": [
+    "flatlays/flatlay-red-2"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-red-1",
+    "flatlays/flatlay-red-2"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "product": "plain-brown-hoodie",
+   "ig_format": "single",
+   "headline": "Coffee brown",
+   "headline_ar": "بني قهوة",
+   "hook": "The coffee-colour hoodie",
+   "hook_ar": "هودي بلون القهوة",
+   "caption": "Warm brown with cream trousers and loafers. Winter in one colour.",
+   "caption_ar": "بني دافي مع بنطلون كريمي ولوفر. الشتا بلون واحد.",
+   "images": [
+    "flatlays/flatlay-brown-2"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-brown-1",
+    "flatlays/flatlay-brown-2"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "product": "plain-grey-hoodie",
+   "ig_format": "single",
+   "headline": "Classic grey",
+   "headline_ar": "رمادي كلاسيك",
+   "hook": "The grey hoodie everyone needs",
+   "hook_ar": "الهودي الرمادي اللي الكل يحتاجه",
+   "caption": "Light grey with denim and headphones. The hoodie you reach for first.",
+   "caption_ar": "رمادي فاتح مع جينز وسماعات. أول هودي تمد يدك له.",
+   "images": [
+    "flatlays/flatlay-grey-2"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-grey-1",
+    "flatlays/flatlay-grey-2"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "product": "via-milano-hoodie",
+   "ig_format": "carousel",
+   "headline": "The gift guide",
+   "headline_ar": "دليل الهدايا",
+   "hook": "Gift ideas from 6.99 KWD",
+   "hook_ar": "أفكار هدايا من ٦٫٩٩ د.ك",
+   "caption": "Via Milano, Calm, Paris or Vintage Vibes. Four printed hoodies that make easy gifts.",
+   "caption_ar": "Via Milano أو Calm أو Paris أو Vintage Vibes. أربع هوديات مطبوعة هدية سهلة وحلوة.",
+   "images": [
+    "flatlays/flatlay-via-milano-2",
+    "flatlays/flatlay-calm-1",
+    "flatlays/flatlay-paris-2",
+    "flatlays/flatlay-vintage-front-1"
+   ],
+   "price": "from 6.99 KWD",
+   "price_line": "Printed hoodies from 6.99 KWD",
+   "title": "Printed hoodies"
+  },
+  {
+   "date": "2026-12-25",
+   "product": "plain-green-hoodie",
+   "ig_format": "carousel",
+   "headline": "Green, two ways",
+   "headline_ar": "الأخضر بطريقتين",
+   "hook": "Green hoodie, two ways",
+   "hook_ar": "هودي أخضر بطريقتين",
+   "caption": "Sage green in the park, then folded with cream trousers. Swipe.",
+   "caption_ar": "أخضر هادي بالحديقة، وبعدين مع بنطلون كريمي. اسحب.",
+   "images": [
+    "photos/green-park-karak-2",
+    "flatlays/flatlay-green-2"
+   ],
+   "tt_images": [
+    "photos/green-park-karak-2",
+    "flatlays/flatlay-green-1",
+    "flatlays/flatlay-green-2"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "product": "plain-white-hoodie",
+   "ig_format": "single",
+   "headline": "Clean white",
+   "headline_ar": "أبيض نظيف",
+   "hook": "The cleanest hoodie we make",
+   "hook_ar": "أنظف هودي عندنا",
+   "caption": "Bright white fleece with blue denim. Simple and fresh.",
+   "caption_ar": "أبيض ناصع مع جينز أزرق. بسيط ومنعش.",
+   "images": [
+    "flatlays/flatlay-white-2"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-white-1",
+    "flatlays/flatlay-white-2",
+    "flatlays/flatlay-offwhite-2"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "product": "vintage-vibes-hoodie",
+   "ig_format": "single",
+   "headline": "Wait for the back",
+   "headline_ar": "انتظر تشوف الظهر",
+   "hook": "Sunset by the sea",
+   "hook_ar": "غروب على البحر",
+   "caption": "Vintage Vibes Royal Club crest, seaside sunset, Kuwait Towers in the distance.",
+   "caption_ar": "شعار Vintage Vibes Royal Club وغروب على البحر وأبراج الكويت من بعيد.",
+   "images": [
+    "photos/vintage-back-woman-seaside-1"
+   ],
+   "tt_images": [
+    "photos/vintage-back-woman-seaside-1",
+    "flatlays/flatlay-vintage-back-2",
+    "photos/vintage-front-souq-car-2"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "product": "plain-beige-hoodie",
+   "ig_format": "single",
+   "headline": "Beige on beige",
+   "headline_ar": "بيج على بيج",
+   "hook": "Soft beige, 4.99 KWD",
+   "hook_ar": "بيج ناعم بـ ٤٫٩٩ د.ك",
+   "caption": "Warm beige with sneakers and a good book. Calm days only.",
+   "caption_ar": "بيج دافي مع جوتي وكتاب حلو. أيام رايقة بس.",
+   "images": [
+    "flatlays/flatlay-beige-1"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-beige-1",
+    "flatlays/flatlay-beige-2"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "product": "plain-black-hoodie",
+   "ig_format": "reel",
+   "headline": "Black, every day",
+   "headline_ar": "أسود كل يوم",
+   "hook": "One black hoodie, every day",
+   "hook_ar": "هودي أسود لكل يوم",
+   "caption": "Studio, street or flat on the bed. The black hoodie always works.",
+   "caption_ar": "بالستوديو أو بالشارع أو مفرود على السرير. الهودي الأسود دايمًا يزبط.",
+   "images": [
+    "photos/black-studio-2",
+    "photos/black-woman-car-night-2",
+    "flatlays/flatlay-black-1"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "product": "plain-off-white-hoodie",
+   "ig_format": "single",
+   "headline": "Off-white, all winter",
+   "headline_ar": "أوف وايت طول الشتا",
+   "hook": "The softest colour we have",
+   "hook_ar": "أنعم لون عندنا",
+   "caption": "Off-white fleece with denim and sneakers. Goes with everything in your closet.",
+   "caption_ar": "أوف وايت مع جينز وجوتي. يمشي مع كل شي بالكبت.",
+   "images": [
+    "flatlays/flatlay-offwhite-2"
+   ],
+   "tt_images": [
+    "flatlays/flatlay-offwhite-1",
+    "flatlays/flatlay-offwhite-2"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "product": "via-milano-hoodie",
+   "ig_format": "carousel",
+   "headline": "Goodbye 2026",
+   "headline_ar": "باي باي ٢٠٢٦",
+   "hook": "Our favourite looks of 2026",
+   "hook_ar": "أحلى لوكاتنا لسنة ٢٠٢٦",
+   "caption": "Thank you for an amazing first season. Here are our favourite Vybe looks. See you in 2027.",
+   "caption_ar": "شكرًا على أول موسم رهيب. هذي أحلى لوكات Vybe. نشوفكم ٢٠٢٧.",
+   "images": [
+    "photos/via-cafe-1",
+    "photos/paris-rooftop-friends-2",
+    "photos/calm-sunny-wall-2",
+    "photos/vintage-front-souq-car-2",
+    "photos/green-park-karak-1"
+   ],
+   "price": "from 4.99 KWD",
+   "price_line": "Hoodies from 4.99 KWD",
+   "title": "Vybe hoodies"
+  }
  ]
 }

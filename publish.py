@@ -1,123 +1,103 @@
-"""Publish one built day (out/<date>/post.json) to Instagram and TikTok.
+"""Publish one built day (out/<date>/post.json) to Instagram and TikTok through Buffer's API.
 
 Env:
-  MEDIA_BASE_URL     public URL where out/ is served (GitHub Pages), e.g. https://<user>.github.io/vybe-social
-  IG_USER_ID, IG_ACCESS_TOKEN                      Instagram API with Instagram Login (long-lived token)
-  TT_CLIENT_KEY, TT_CLIENT_SECRET, TT_REFRESH_TOKEN TikTok Content Posting API
-  TT_PRIVACY         optional override; default = PUBLIC_TO_EVERYONE if allowed, else SELF_ONLY
-  DRY_RUN=1          print what would be posted, post nothing
-Writes new tokens (if refreshed) to tokens.out so the workflow can save them back as secrets.
+  BUFFER_API_KEY   Buffer API key (Settings > API in Buffer, free plan is fine)
+  MEDIA_BASE_URL   public URL where out/ is served (GitHub Pages), e.g. https://<user>.github.io/vybe-social
+  BUFFER_IG_CHANNEL, BUFFER_TT_CHANNEL   optional channel ids; found automatically when not set
+  DRY_RUN=1        print what would be posted, post nothing
+Usage: python publish.py DATE      post that day
+       python publish.py --channels list the Buffer channels this key can post to
 """
-import json, os, sys, time
+import json, os, sys
 import requests
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-IG = 'https://graph.instagram.com/v21.0'
-TT = 'https://open.tiktokapis.com/v2'
+API = 'https://api.buffer.com'
 DRY = os.environ.get('DRY_RUN') == '1'
-new_tokens = {}
 
 
-def ok(r):
+def gql(query, variables=None):
+    r = requests.post(API, json={'query': query, 'variables': variables or {}}, timeout=60,
+                      headers={'Authorization': f"Bearer {os.environ['BUFFER_API_KEY']}"})
     if r.status_code >= 400:
-        raise RuntimeError(f'{r.request.method} {r.url.split("?")[0]} -> {r.status_code}: {r.text[:500]}')
-    return r.json()
+        raise RuntimeError(f'Buffer HTTP {r.status_code}: {r.text[:800]}')
+    j = r.json()
+    if j.get('errors'):
+        raise RuntimeError(f"Buffer error: {json.dumps(j['errors'])[:800]}")
+    return j['data']
 
 
-# ---------------- Instagram ----------------
-def ig_refresh(token):
-    j = ok(requests.get(f'{IG.rsplit("/", 1)[0]}/refresh_access_token',
-                        params={'grant_type': 'ig_refresh_token', 'access_token': token}))
-    new_tokens['IG_ACCESS_TOKEN'] = j['access_token']
-    return j['access_token']
+def channels():
+    orgs = gql('query { account { organizations { id name } } }')['account']['organizations']
+    out = []
+    for o in orgs:
+        q = 'query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service name } }'
+        out += gql(q, {'o': o['id']})['channels']
+    return out
 
 
-def ig_wait(cid, token, timeout=600):
-    t0 = time.time()
-    while time.time() - t0 < timeout:
-        s = ok(requests.get(f'{IG}/{cid}', params={'fields': 'status_code,status', 'access_token': token}))
-        if s.get('status_code') == 'FINISHED':
-            return
-        if s.get('status_code') == 'ERROR':
-            raise RuntimeError(f'IG container error: {s}')
-        time.sleep(8)
-    raise RuntimeError('IG container timed out')
+def channel_id(service, env):
+    if os.environ.get(env):
+        return os.environ[env]
+    found = [c for c in channels() if c['service'].lower() == service]
+    if not found:
+        raise RuntimeError(f'No {service} channel connected in Buffer')
+    return found[0]['id']
 
 
-def ig_publish(post, base):
-    uid, token = os.environ['IG_USER_ID'], os.environ['IG_ACCESS_TOKEN']
-    token = ig_refresh(token)
-    url = lambda p: f'{base}/{p}'
-    cap = post['caption_ig']
-    fmt = post['ig_format']
+CREATE = '''mutation($input: CreatePostInput!) {
+  createPost(input: $input) {
+    ... on PostActionSuccess { post { id } }
+    ... on MutationError { message }
+  }
+}'''
+
+
+def create(channel, text, assets, metadata):
+    inp = dict(channelId=channel, text=text, assets=assets, metadata=metadata,
+               mode='shareNow', schedulingType='automatic', needsApproval=False)
     if DRY:
-        print('[IG dry-run]', fmt, [url(m) for m in post['ig_media']]); return
-    if fmt == 'single':
-        cid = ok(requests.post(f'{IG}/{uid}/media', data={'image_url': url(post['ig_media'][0]), 'caption': cap, 'access_token': token}))['id']
-    elif fmt == 'carousel':
-        kids = []
-        for m in post['ig_media']:
-            k = ok(requests.post(f'{IG}/{uid}/media', data={'image_url': url(m), 'is_carousel_item': 'true', 'access_token': token}))['id']
-            ig_wait(k, token); kids.append(k)
-        cid = ok(requests.post(f'{IG}/{uid}/media', data={'media_type': 'CAROUSEL', 'children': ','.join(kids), 'caption': cap, 'access_token': token}))['id']
-    else:
-        cid = ok(requests.post(f'{IG}/{uid}/media', data={'media_type': 'REELS', 'video_url': url(post['ig_media'][0]), 'caption': cap, 'share_to_feed': 'true', 'access_token': token}))['id']
-    ig_wait(cid, token)
-    pid = ok(requests.post(f'{IG}/{uid}/media_publish', data={'creation_id': cid, 'access_token': token}))['id']
-    print('Instagram published:', pid)
+        print('DRY RUN', json.dumps(inp, ensure_ascii=False, indent=1)); return 'dry-run'
+    res = gql(CREATE, {'input': inp})['createPost']
+    if 'message' in res and not res.get('post'):
+        raise RuntimeError(f"Buffer refused the post: {res['message']}")
+    return res['post']['id']
 
 
-# ---------------- TikTok ----------------
-def tt_token():
-    j = ok(requests.post(f'{TT}/oauth/token/', headers={'Content-Type': 'application/x-www-form-urlencoded'}, data={
-        'client_key': os.environ['TT_CLIENT_KEY'], 'client_secret': os.environ['TT_CLIENT_SECRET'],
-        'grant_type': 'refresh_token', 'refresh_token': os.environ['TT_REFRESH_TOKEN']}))
-    if j.get('refresh_token') and j['refresh_token'] != os.environ['TT_REFRESH_TOKEN']:
-        new_tokens['TT_REFRESH_TOKEN'] = j['refresh_token']
-    return j['access_token']
+def main(date):
+    meta = json.load(open(os.path.join(ROOT, 'out', date, 'post.json')))
+    base = os.environ['MEDIA_BASE_URL'].rstrip('/')
+    url = lambda rel: f'{base}/{rel}'
+    ai = bool(meta.get('ai_generated'))
+    errors = []
 
+    try:
+        media = meta['ig_media']
+        if meta['ig_format'] == 'reel':
+            assets, kind = [{'video': {'url': url(media[0])}}], 'reel'
+        else:
+            assets = [{'image': {'url': url(m)}} for m in media]
+            kind = 'carousel' if len(assets) > 1 else 'post'
+        pid = create(channel_id('instagram', 'BUFFER_IG_CHANNEL'), meta['caption_ig'], assets,
+                     {'instagram': {'type': kind, 'shouldShareToFeed': True, 'isAiGenerated': ai}})
+        print(f'Instagram {kind}: {pid}')
+    except Exception as e:
+        errors.append(f'Instagram: {e}')
 
-def tt_publish(post):
-    path = os.path.join(ROOT, post['tiktok_video'])
-    if DRY:
-        print('[TikTok dry-run]', path); return
-    at = tt_token()
-    H = {'Authorization': f'Bearer {at}', 'Content-Type': 'application/json; charset=UTF-8'}
-    info = ok(requests.post(f'{TT}/post/publish/creator_info/query/', headers=H))['data']
-    opts = info.get('privacy_level_options', [])
-    privacy = os.environ.get('TT_PRIVACY') or ('PUBLIC_TO_EVERYONE' if 'PUBLIC_TO_EVERYONE' in opts else 'SELF_ONLY')
-    size = os.path.getsize(path)
-    init = ok(requests.post(f'{TT}/post/publish/video/init/', headers=H, json={
-        'post_info': {'title': post['caption_tt'], 'privacy_level': privacy, 'disable_comment': False,
-                      'disable_duet': False, 'disable_stitch': False, 'video_cover_timestamp_ms': 1000},
-        'source_info': {'source': 'FILE_UPLOAD', 'video_size': size, 'chunk_size': size, 'total_chunk_count': 1}}))['data']
-    with open(path, 'rb') as f:
-        r = requests.put(init['upload_url'], data=f.read(), headers={
-            'Content-Type': 'video/mp4', 'Content-Range': f'bytes 0-{size-1}/{size}', 'Content-Length': str(size)})
-    if r.status_code >= 400:
-        raise RuntimeError(f'TikTok upload failed {r.status_code}: {r.text[:300]}')
-    for _ in range(40):
-        s = ok(requests.post(f'{TT}/post/publish/status/fetch/', headers=H, json={'publish_id': init['publish_id']}))['data']
-        if s.get('status') == 'PUBLISH_COMPLETE':
-            print(f'TikTok published ({privacy}):', init['publish_id']); return
-        if s.get('status') == 'FAILED':
-            raise RuntimeError(f'TikTok failed: {s}')
-        time.sleep(6)
-    print('TikTok still processing:', init['publish_id'])
+    try:
+        pid = create(channel_id('tiktok', 'BUFFER_TT_CHANNEL'), meta['caption_tt'],
+                     [{'video': {'url': url(meta['tiktok_video'])}}], {'tiktok': {'isAiGenerated': ai}})
+        print(f'TikTok video: {pid}')
+    except Exception as e:
+        errors.append(f'TikTok: {e}')
+
+    if errors:
+        print('\n'.join(errors), file=sys.stderr); sys.exit(1)
 
 
 if __name__ == '__main__':
-    date = sys.argv[1]
-    only = sys.argv[2] if len(sys.argv) > 2 else 'all'
-    post = json.load(open(os.path.join(ROOT, 'out', date, 'post.json')))
-    errors = []
-    if only in ('all', 'instagram') and os.environ.get('IG_ACCESS_TOKEN'):
-        try: ig_publish(post, os.environ['MEDIA_BASE_URL'].rstrip('/'))
-        except Exception as e: errors.append(f'Instagram: {e}')
-    if only in ('all', 'tiktok') and os.environ.get('TT_REFRESH_TOKEN'):
-        try: tt_publish(post)
-        except Exception as e: errors.append(f'TikTok: {e}')
-    if new_tokens:
-        open(os.path.join(ROOT, 'tokens.out'), 'w').write(json.dumps(new_tokens))
-    if errors:
-        print('\n'.join(errors)); sys.exit(1)
+    if sys.argv[1:] == ['--channels']:
+        for c in channels():
+            print(c['service'], c['name'], c['id'])
+    else:
+        main(sys.argv[1])

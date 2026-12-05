@@ -34,21 +34,18 @@ jobs:
           git fetch -q --depth 1 origin gh-pages
           git worktree add -q /tmp/pages origin/gh-pages
           mkdir -p /tmp/pages/out && cp -r out/$DATE /tmp/pages/out/
-          cd /tmp/pages && git add out/$DATE && git commit -qm "media $DATE" && git push -q origin HEAD:gh-pages
-          for i in $(seq 1 30); do curl -sfI "${{ vars.MEDIA_BASE_URL }}/out/$DATE/post.json" >/dev/null && break; sleep 10; done
+          cd /tmp/pages && git add out/$DATE && { git commit -qm "media $DATE" && git push -q origin HEAD:gh-pages; } || echo "media already hosted"
+          for i in $(seq 1 30); do curl -sfI "${{ vars.MEDIA_BASE_URL || 'https://sfakwt-cloud.github.io/vybe-social' }}/out/$DATE/post.json" >/dev/null && break; sleep 10; done
+      - name: Show Buffer channels
+        if: env.SKIP != '1' && github.event_name == 'workflow_dispatch'
+        env: {BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}'}
+        run: python publish.py --channels || true
       - name: Publish
         if: env.SKIP != '1'
         env:
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
-          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
-          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
-          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL || 'https://sfakwt-cloud.github.io/vybe-social' }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_IG_CHANNEL: ${{ vars.BUFFER_IG_CHANNEL }}
+          BUFFER_TT_CHANNEL: ${{ vars.BUFFER_TT_CHANNEL }}
         run: python publish.py "$DATE"
-      - name: Save refreshed tokens
-        if: always() && hashFiles('tokens.out') != ''
-        env: {GH_TOKEN: '${{ secrets.GH_PAT }}'}
-        run: |
-          python -c "import json;[print(k,v) for k,v in json.load(open('tokens.out')).items()]" | while read k v; do gh secret set "$k" --body "$v"; done

@@ -5,7 +5,7 @@ Usage: python build.py 2026-12-08            # one day
 Output: out/<date>/{ig_*.jpg|ig.mp4, tiktok.mp4, caption_ig.txt, caption_tt.txt, post.json}
 """
 import datetime as dt, glob, json, os, sys
-import render
+import render, flowrender
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TAGS_IG = '#vybe #wearvybe #kuwait #q8 #kuwaitstreetwear #streetwearkuwait #hoodie #hoodies #الكويت #ستريت_وير #هودي #موضة_الكويت'
@@ -20,17 +20,47 @@ def load_days():
     return days
 
 
+def product_line(day, p):
+    return day.get('price_line') or f"{p['name']} · {p['price']:.2f} KWD"
+
+
 def captions(day, p, brand):
-    price = f"{p['price']:.2f} KWD"
+    line = product_line(day, p)
     wa = f"wa.me/{brand['whatsapp']}"
     body = (f"{day['caption']}\n\n{day['caption_ar']}\n\n"
-            f"{p['name']} · {price}\n"
+            f"{line}\n"
             f"Order on WhatsApp / اطلب عبر الواتساب: {wa}\n"
             f"Delivery across Kuwait · توصيل لكل الكويت\n")
     ig = body + "\n" + TAGS_IG
-    tt = (f"{day['hook']} | {day['hook_ar']}\n{p['name']} · {price}\n"
+    tt = (f"{day['hook']} | {day['hook_ar']}\n{line}\n"
           f"Order on WhatsApp: +{brand['whatsapp'][:3]} {brand['whatsapp'][3:]}\n" + TAGS_TT)
     return ig, tt[:2200]
+
+
+def build_flow(day, p, out, vid):
+    """Day built from the Flow brand shoot: real-looking photos/flat lays and short clips in flow/."""
+    price = day.get('price') or f"{p['price']:.2f} KWD"
+    title = day.get('title') or p['name']
+    imgs = day.get('images', [])
+    if day.get('video'):
+        flowrender.reel(day['video'], title, price, vid)
+    else:
+        flowrender.slideshow(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid)
+    fmt = day['ig_format']
+    if fmt == 'reel':
+        return [vid]
+    media = []
+    for i, n in enumerate(imgs if fmt == 'carousel' else imgs[:1], 1):
+        f = os.path.join(out, f'ig_{i:02d}.jpg')
+        if i == 1:
+            flowrender.slide(n, f, day['headline'], day['headline_ar'], price)
+        else:
+            flowrender.slide(n, f)
+        media.append(f)
+    if fmt == 'carousel':
+        f = os.path.join(out, f'ig_{len(media) + 1:02d}.jpg')
+        media.append(flowrender.cta_slide(product_line(day, p), f))
+    return media
 
 
 def build(date):
@@ -43,9 +73,14 @@ def build(date):
     out = os.path.join(ROOT, 'out', date)
     os.makedirs(out, exist_ok=True)
     vid = os.path.join(out, 'video.mp4')
-    render.video(p, day['hook'], day['hook_ar'], vid)
     ig_media = []
-    if day['ig_format'] == 'single':
+    if day.get('images') or day.get('video'):
+        ig_media = build_flow(day, p, out, vid)
+    else:
+        render.video(p, day['hook'], day['hook_ar'], vid)
+    if ig_media:
+        pass
+    elif day['ig_format'] == 'single':
         f = os.path.join(out, 'ig_01.jpg'); render.feed_single(p, day['headline'], day['headline_ar'], f); ig_media = [f]
     elif day['ig_format'] == 'carousel':
         ig_media = render.carousel(p, day['headline'], day['headline_ar'], out)
@@ -56,7 +91,7 @@ def build(date):
     ig_cap, tt_cap = captions(day, p, cat['brand'])
     open(os.path.join(out, 'caption_ig.txt'), 'w').write(ig_cap)
     open(os.path.join(out, 'caption_tt.txt'), 'w').write(tt_cap)
-    meta = dict(date=date, product=p['id'], ig_format=day['ig_format'],
+    meta = dict(date=date, product=p['id'], ig_format=day['ig_format'], ai_generated=bool(day.get('images') or day.get('video')),
                 ig_media=[os.path.relpath(m, ROOT) for m in ig_media], tiktok_video=os.path.relpath(vid, ROOT),
                 caption_ig=ig_cap, caption_tt=tt_cap)
     json.dump(meta, open(os.path.join(out, 'post.json'), 'w'), ensure_ascii=False, indent=1)
