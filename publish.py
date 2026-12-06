@@ -3,7 +3,8 @@
 Env:
   BUFFER_API_KEY   Buffer API key (Settings > API in Buffer, free plan is fine)
   MEDIA_BASE_URL   public URL where out/ is served (GitHub Pages), e.g. https://<user>.github.io/vybe-social
-  BUFFER_IG_CHANNEL, BUFFER_TT_CHANNEL   optional channel ids; found automatically when not set
+  BUFFER_IG_CHANNEL, BUFFER_TT_CHANNEL   optional channel ids; otherwise the one channel whose name
+                   contains BUFFER_CHANNEL_MATCH (default 'wearvybe') is used, never any other brand's
   DRY_RUN=1        print what would be posted, post nothing
 Usage: python publish.py DATE      post that day
        python publish.py --channels list the Buffer channels this key can post to
@@ -39,9 +40,11 @@ def channels():
 def channel_id(service, env):
     if os.environ.get(env):
         return os.environ[env]
-    found = [c for c in channels() if c['service'].lower() == service]
-    if not found:
-        raise RuntimeError(f'No {service} channel connected in Buffer')
+    # The Buffer account also holds other brands' channels, so only ever post to Vybe's.
+    match = os.environ.get('BUFFER_CHANNEL_MATCH', 'wearvybe').lower()
+    found = [c for c in channels() if c['service'].lower() == service and match in (c.get('name') or '').lower()]
+    if len(found) != 1:
+        raise RuntimeError(f'Expected exactly one {service} channel named like "{match}" in Buffer, found {len(found)}')
     return found[0]['id']
 
 
