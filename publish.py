@@ -1,4 +1,8 @@
-"""Publish one built day (out/<date>/post.json) to Instagram and TikTok through Buffer's API.
+"""Publish one built day (out/<date>/post.json) to Instagram, Facebook and TikTok.
+
+Instagram (and Facebook) go straight through Meta's Graph API when META_ACCESS_TOKEN is set
+(see meta.py); otherwise Instagram goes through Buffer. TikTok goes through Buffer when
+BUFFER_API_KEY is set, and is skipped otherwise.
 
 Env:
   BUFFER_API_KEY   Buffer API key (Settings > API in Buffer, free plan is fine)
@@ -7,10 +11,11 @@ Env:
                    contains BUFFER_CHANNEL_MATCH (default 'wearvybe') is used, never any other brand's
   DRY_RUN=1        print what would be posted, post nothing
 Usage: python publish.py DATE      post that day
-       python publish.py --channels list the Buffer channels this key can post to
+       python publish.py --channels list the Buffer channels and Meta accounts the keys can post to
 """
 import json, os, sys
 import requests
+import meta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 API = 'https://api.buffer.com'
@@ -68,31 +73,50 @@ def create(channel, text, assets, metadata):
 
 
 def main(date):
-    meta = json.load(open(os.path.join(ROOT, 'out', date, 'post.json')))
+    post = json.load(open(os.path.join(ROOT, 'out', date, 'post.json')))
     base = os.environ['MEDIA_BASE_URL'].rstrip('/')
     url = lambda rel: f'{base}/{rel}'
-    ai = bool(meta.get('ai_generated'))
+    ai = bool(post.get('ai_generated'))
     errors = []
 
-    try:
-        media = meta['ig_media']
-        if meta['ig_format'] == 'reel':
-            assets, kind = [{'video': {'url': url(media[0])}}], 'reel'
-        else:
-            assets = [{'image': {'url': url(m)}} for m in media]
-            kind = 'carousel' if len(assets) > 1 else 'post'
-        pid = create(channel_id('instagram', 'BUFFER_IG_CHANNEL'), meta['caption_ig'], assets,
-                     {'instagram': {'type': kind, 'shouldShareToFeed': True, 'isAiGenerated': ai}})
-        print(f'Instagram {kind}: {pid}')
-    except Exception as e:
-        errors.append(f'Instagram: {e}')
+    media = [url(m) for m in post['ig_media']]
+    kind = 'reel' if post['ig_format'] == 'reel' else ('carousel' if len(media) > 1 else 'post')
+    use_meta = bool(os.environ.get('META_ACCESS_TOKEN'))
+    use_buffer = bool(os.environ.get('BUFFER_API_KEY'))
+    if not (use_meta or use_buffer):
+        errors.append('No META_ACCESS_TOKEN or BUFFER_API_KEY secret, so nothing can be posted')
 
-    try:
-        pid = create(channel_id('tiktok', 'BUFFER_TT_CHANNEL'), meta['caption_tt'],
-                     [{'video': {'url': url(meta['tiktok_video'])}}], {'tiktok': {'isAiGenerated': ai}})
-        print(f'TikTok video: {pid}')
-    except Exception as e:
-        errors.append(f'TikTok: {e}')
+    if use_meta:
+        try:
+            print(f'Instagram {kind} (Meta):', meta.publish_instagram(kind, media, post['caption_ig'], DRY))
+        except Exception as e:
+            errors.append(f'Instagram: {e}')
+        if os.environ.get('META_POST_FACEBOOK') == '1':
+            try:
+                print(f'Facebook {kind}:', meta.publish_facebook(kind, media, post['caption_ig'], DRY))
+            except Exception as e:
+                errors.append(f'Facebook: {e}')
+    elif use_buffer:
+        try:
+            if kind == 'reel':
+                assets = [{'video': {'url': media[0]}}]
+            else:
+                assets = [{'image': {'url': m}} for m in media]
+            pid = create(channel_id('instagram', 'BUFFER_IG_CHANNEL'), post['caption_ig'], assets,
+                         {'instagram': {'type': kind, 'shouldShareToFeed': True, 'isAiGenerated': ai}})
+            print(f'Instagram {kind} (Buffer): {pid}')
+        except Exception as e:
+            errors.append(f'Instagram: {e}')
+
+    if use_buffer:
+        try:
+            pid = create(channel_id('tiktok', 'BUFFER_TT_CHANNEL'), post['caption_tt'],
+                         [{'video': {'url': url(post['tiktok_video'])}}], {'tiktok': {'isAiGenerated': ai}})
+            print(f'TikTok video: {pid}')
+        except Exception as e:
+            errors.append(f'TikTok: {e}')
+    else:
+        print('TikTok skipped: no BUFFER_API_KEY')
 
     if errors:
         print('\n'.join(errors), file=sys.stderr); sys.exit(1)
@@ -100,7 +124,10 @@ def main(date):
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--channels']:
-        for c in channels():
-            print(c['service'], c['name'], c['id'])
+        if os.environ.get('META_ACCESS_TOKEN'):
+            meta.check()
+        if os.environ.get('BUFFER_API_KEY'):
+            for c in channels():
+                print('Buffer:', c['service'], c['name'], c['id'])
     else:
         main(sys.argv[1])

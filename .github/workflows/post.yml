@@ -38,7 +38,10 @@ jobs:
           for i in $(seq 1 30); do curl -sfI "${{ vars.MEDIA_BASE_URL || 'https://sfakwt-cloud.github.io/vybe-social' }}/out/$DATE/post.json" >/dev/null && break; sleep 10; done
       - name: Show Buffer channels
         if: env.SKIP != '1' && github.event_name == 'workflow_dispatch'
-        env: {BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}'}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ vars.META_PAGE_ID }}
         run: python publish.py --channels || true
       - name: Publish
         if: env.SKIP != '1'
@@ -48,4 +51,8 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_IG_CHANNEL: ${{ vars.BUFFER_IG_CHANNEL }}
           BUFFER_TT_CHANNEL: ${{ vars.BUFFER_TT_CHANNEL }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+          META_PAGE_ID: ${{ vars.META_PAGE_ID }}
+          META_POST_FACEBOOK: ${{ vars.META_POST_FACEBOOK }}
         run: python publish.py "$DATE"
