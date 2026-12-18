@@ -64,23 +64,48 @@ def end_card(title, price, path):
     W, H = 1080, 1920
     im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
     d.text((W // 2, 560), 'VYBE', font=font('head', 150), fill=INK, anchor='mm')
-    d.text((W // 2, 800), title.upper(), font=font('head2', 52), fill=INK, anchor='mm')
-    d.text((W // 2, 900), price, font=font('head', 80 if len(price) < 12 else 58), fill=TERRA, anchor='mm')
-    ar_draw(d, (W // 2, 1040), 'اطلب عبر الواتساب · توصيل لكل الكويت', 46, INK, anchor='mm')
-    d.rounded_rectangle([140, 1160, W - 140, 1280], 20, fill=INK)
-    d.text((W // 2, 1220), 'WHATSAPP +965 6968 1878', font=font('bodyb', 40), fill=PAPER, anchor='mm')
-    d.text((W // 2, 1370), 'Delivery across Kuwait · Order on WhatsApp', font=font('body', 32), fill=MUTED, anchor='mm')
+    d.text((W // 2, 790), title.upper(), font=font('head2', 52), fill=INK, anchor='mm')
+    lines = [l.strip() for l in price.split('·')]
+    size = 80
+    if len(lines) == 2 and not lines[0].lower().startswith('1 '):
+        lines[0] = '1 for ' + lines[0]
+    for i, l in enumerate(lines):
+        size = 80
+        size = 120
+        while size > 50 and d.textlength(l.upper(), font=font('hook', size)) > W - 140:
+            size -= 6
+        d.text((W // 2, 930 + i * 125 - (len(lines) - 1) * 20), l.upper(), font=font('hook', size), fill=TERRA, anchor='mm')
+    ar_draw(d, (W // 2, 1040 + 130 * (len(lines) > 1)), 'اطلب عبر الواتساب · توصيل لكل الكويت', 46, INK, anchor='mm')
+    d.rounded_rectangle([140, 1160 + 130 * (len(lines) > 1), W - 140, 1280 + 130 * (len(lines) > 1)], 20, fill=INK)
+    d.text((W // 2, 1220 + 130 * (len(lines) > 1)), 'WHATSAPP +965 6968 1878', font=font('bodyb', 40), fill=PAPER, anchor='mm')
+    d.text((W // 2, 1370 + 130 * (len(lines) > 1)), 'Delivery across Kuwait · Order on WhatsApp', font=font('body', 32), fill=MUTED, anchor='mm')
     im.save(path)
     return path
 
 
-def slideshow(names, hook, hook_ar, title, price, out, secs_per=2.4):
-    """1080x1920 video: each photo whole on a blurred copy of itself, hook on the first frame, order card last."""
+def _source(n, W=1080, H=1920):
+    """A photo name, or 'combo:a+b' (two photos side by side) or 'grid:a+b+...' (catalog grid)."""
+    if n.startswith('combo:') or n.startswith('grid:'):
+        parts = n.split(':', 1)[1].split('+')
+        cols = 2 if n.startswith('combo:') or len(parts) <= 4 else 3
+        rows = -(-len(parts) // cols)
+        cw, ch = 1000 // cols, (1000 if n.startswith('combo:') else 1340) // rows
+        im = Image.new('RGB', (cols * cw, rows * ch), PAPER)
+        for i, p_ in enumerate(parts):
+            t = ImageOps.fit(load(p_), (cw - 8, ch - 8), Image.LANCZOS)
+            im.paste(t, ((i % cols) * cw + 4, (i // cols) * ch + 4))
+        return im
+    return load(n)
+
+
+def slideshow(names, hook, hook_ar, title, price, out, secs_per=2.4, labels=None):
+    """1080x1920 video: each photo whole on a blurred copy of itself, hook on the first frame, order card last.
+    labels: optional per-slide [english, arabic] text shown as a big trend-style label."""
     W, H = 1080, 1920
     tmp = tempfile.mkdtemp()
     cards = []
     for i, n in enumerate(names):
-        src = load(n)
+        src = _source(n)
         bg = ImageOps.fit(src, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
         im = Image.blend(bg, Image.new('RGB', (W, H), INK), 0.35)
         pw = 1000; ph = int(src.height * pw / src.width)
@@ -89,11 +114,24 @@ def slideshow(names, hook, hook_ar, title, price, out, secs_per=2.4):
         im.paste(rounded(pic, 30), (40, 250), rounded(pic, 30))
         d = ImageDraw.Draw(im)
         d.text((W // 2, 150), 'VYBE', font=font('head', 64), fill=PAPER, anchor='mm')
+        lab = labels[i] if labels and i < len(labels) else None
         if i == 0:
-            hf = font('head', 62); y = 1660
-            for line in wrap(d, hook.upper(), hf, 1000)[:2]:
-                d.text((W // 2, y), line, font=hf, fill=PAPER, anchor='mm', stroke_width=3, stroke_fill=INK); y += 72
-            ar_draw(d, (W // 2, y + 16), hook_ar, 44, PAPER, anchor='mm')
+            sz = 104
+            while sz > 64 and len(wrap(d, hook.upper(), font('hook', sz), 980)) > 2:
+                sz -= 6
+            hf = font('hook', sz); y = 400
+            for line in wrap(d, hook.upper(), hf, 980)[:2]:
+                d.text((W // 2, y), line, font=hf, fill=PAPER, anchor='mm', stroke_width=6, stroke_fill=INK); y += sz + 8
+            ar_draw(d, (W // 2, y + 20), hook_ar, 52, PAPER, anchor='mm')
+            ar_y = y + 20
+        if lab and lab[0]:
+            lf = font('hook', 84)
+            tw = d.textlength(lab[0].upper(), font=lf)
+            ly = 1400
+            d.rounded_rectangle([W // 2 - tw / 2 - 36, ly - 62, W // 2 + tw / 2 + 36, ly + 62], 24, fill=TERRA)
+            d.text((W // 2, ly), lab[0].upper(), font=lf, fill=PAPER, anchor='mm')
+            if len(lab) > 1 and lab[1]:
+                ar_draw(d, (W // 2, ly + 105), lab[1], 50, PAPER, anchor='mm')
         pth = os.path.join(tmp, f'{i}.png'); im.save(pth); cards.append(pth)
     cards.append(end_card(title, price, os.path.join(tmp, 'end.png')))
     return cards_to_video(cards, out, secs_per)
@@ -113,4 +151,38 @@ def reel(video, title, price, out, end_secs=2.5):
                     '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-filter_complex', filt,
                     '-map', '[v]', '-map', '[au]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
                     '-c:a', 'aac', '-movflags', '+faststart', out], check=True)
+    return out
+
+
+def drop(names, hook, hook_ar, title, price, out, bpm=128):
+    """'Drop dump' reel (the format of top hoodie-shop reels): full-screen photos, hard cuts on the beat that
+    speed up (4 beats, then 2, then 1), a short hook on the first shot only, order card at the end."""
+    W, H = 1080, 1920
+    beat = 60 / bpm
+    tmp = tempfile.mkdtemp()
+    segs = []
+    for i, n in enumerate(names):
+        im = ImageOps.fit(_source(n), (W, H), Image.LANCZOS, centering=(0.5, 0.45)).filter(ImageFilter.UnsharpMask(1.2, 40, 2))
+        if i == 0 and hook:
+            d = ImageDraw.Draw(im)
+            sz = 110
+            while sz > 64 and len(wrap(d, hook.upper(), font('hook', sz), 960)) > 2:
+                sz -= 6
+            y = 420
+            for line in wrap(d, hook.upper(), font('hook', sz), 960)[:2]:
+                d.text((W // 2, y), line, font=font('hook', sz), fill=PAPER, anchor='mm', stroke_width=7, stroke_fill=INK); y += sz + 8
+            ar_draw(d, (W // 2, y + 24), hook_ar, 56, PAPER, anchor='mm')
+        p = os.path.join(tmp, f'{i}.png'); im.save(p)
+        beats = 4 if i == 0 else 2 if i <= 3 else 1
+        segs.append((p, beats * beat))
+    segs.append((end_card(title, price, os.path.join(tmp, 'end.png')), 4 * beat))
+    lst = os.path.join(tmp, 'list.txt')
+    with open(lst, 'w') as f:
+        for p, dur in segs:
+            f.write(f"file '{p}'\nduration {dur:.4f}\n")
+        f.write(f"file '{segs[-1][0]}'\n")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
+                    '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+                    '-vf', f'scale={W}:{H},setsar=1,fps=30,format=yuv420p', '-shortest',
+                    '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-c:a', 'aac', '-movflags', '+faststart', out], check=True)
     return out

@@ -5,7 +5,7 @@ Usage: python build.py 2026-12-08            # one day
 Output: out/<date>/{ig_*.jpg|ig.mp4, tiktok.mp4, caption_ig.txt, caption_tt.txt, post.json}
 """
 import datetime as dt, glob, json, os, sys
-import render, flowrender
+import render, flowrender, music
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TAGS_IG = '#vybe #wearvybe #kuwait #q8 #kuwaitstreetwear #streetwearkuwait #hoodie #hoodies #الكويت #ستريت_وير #هودي #موضة_الكويت'
@@ -20,15 +20,20 @@ def load_days():
     return days
 
 
+OFFER = '1 for 5.990 KWD · 2 for 9.990 KWD'
+OFFER_AR = 'حبة بـ ٥٫٩٩٠ د.ك · حبتين بـ ٩٫٩٩٠ د.ك'
+PRICE_PILL = '5.990 KWD · 2 for 9.990 KWD'
+
+
 def product_line(day, p):
-    return day.get('price_line') or f"{p['name']} · {p['price']:.2f} KWD"
+    return day.get('price_line') or f"{p['name']} · {OFFER}"
 
 
 def captions(day, p, brand):
     line = product_line(day, p)
     wa = f"wa.me/{brand['whatsapp']}"
     body = (f"{day['caption']}\n\n{day['caption_ar']}\n\n"
-            f"{line}\n"
+            f"{line}\n{OFFER_AR}\n"
             f"Order on WhatsApp / اطلب عبر الواتساب: {wa}\n"
             f"Delivery across Kuwait · توصيل لكل الكويت\n")
     ig = body + "\n" + TAGS_IG
@@ -39,13 +44,16 @@ def captions(day, p, brand):
 
 def build_flow(day, p, out, vid):
     """Day built from the Flow brand shoot: real-looking photos/flat lays and short clips in flow/."""
-    price = day.get('price') or f"{p['price']:.2f} KWD"
+    price = day.get('price') or PRICE_PILL
     title = day.get('title') or p['name']
     imgs = day.get('images', [])
-    if day.get('video'):
+    if day.get('format') == 'drop':
+        flowrender.drop(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid, bpm=music.bpm(day['date']))
+    elif day.get('video'):
         flowrender.reel(day['video'], title, price, vid)
     else:
-        flowrender.slideshow(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid)
+        flowrender.slideshow(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid,
+                              secs_per=day.get('secs', 2.4), labels=day.get('labels'))
     fmt = day['ig_format']
     if fmt == 'reel':
         return [vid]
@@ -78,6 +86,7 @@ def build(date):
         ig_media = build_flow(day, p, out, vid)
     else:
         render.video(p, day['hook'], day['hook_ar'], vid)
+    music.add_music(vid, date)
     if ig_media:
         pass
     elif day['ig_format'] == 'single':

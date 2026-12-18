@@ -11,7 +11,7 @@ PAPER, INK, STONE, TERRA, SAGE, MUTED = '#F6F4EF', '#141414', '#E8E5DE', '#D94E3
 
 def font(kind, size):
     return ImageFont.truetype(F({'head': 'Syne-ExtraBold.ttf', 'head2': 'Syne-Bold.ttf', 'body': 'Inter-Medium.otf',
-                                 'bodyb': 'Inter-SemiBold.otf', 'ar': 'Cairo-Arabic-Bold.ttf'}[kind]), size,
+                                 'bodyb': 'Inter-SemiBold.otf', 'ar': 'Cairo-Arabic-Bold.ttf', 'hook': 'Anton-Regular.ttf'}[kind]), size,
                               layout_engine=ImageFont.Layout.RAQM)
 
 
@@ -25,7 +25,8 @@ def ar_clean(text):
 
 def ar_draw(d, xy, text, size, fill, anchor='ra'):
     text = ar_clean(text)
-    d.text(xy, text, font=font('ar', size), fill=fill, anchor=anchor, direction='rtl', language='ar')
+    stroke = dict(stroke_width=max(2, size // 18), stroke_fill=INK) if fill == PAPER else {}
+    d.text(xy, text, font=font('ar', size), fill=fill, anchor=anchor, direction='rtl', language='ar', **stroke)
 
 
 def photo(name):
