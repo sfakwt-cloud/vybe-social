@@ -81,13 +81,29 @@ def end_card(title, price, path):
     return path
 
 
-def slideshow(names, hook, hook_ar, title, price, out, secs_per=2.4):
-    """1080x1920 video: each photo whole on a blurred copy of itself, hook on the first frame, order card last."""
+def _source(n, W=1080, H=1920):
+    """A photo name, or 'combo:a+b' (two photos side by side) or 'grid:a+b+...' (catalog grid)."""
+    if n.startswith('combo:') or n.startswith('grid:'):
+        parts = n.split(':', 1)[1].split('+')
+        cols = 2 if n.startswith('combo:') or len(parts) <= 4 else 3
+        rows = -(-len(parts) // cols)
+        cw, ch = 1000 // cols, (1000 if n.startswith('combo:') else 1340) // rows
+        im = Image.new('RGB', (cols * cw, rows * ch), PAPER)
+        for i, p_ in enumerate(parts):
+            t = ImageOps.fit(load(p_), (cw - 8, ch - 8), Image.LANCZOS)
+            im.paste(t, ((i % cols) * cw + 4, (i // cols) * ch + 4))
+        return im
+    return load(n)
+
+
+def slideshow(names, hook, hook_ar, title, price, out, secs_per=2.4, labels=None):
+    """1080x1920 video: each photo whole on a blurred copy of itself, hook on the first frame, order card last.
+    labels: optional per-slide [english, arabic] text shown as a big trend-style label."""
     W, H = 1080, 1920
     tmp = tempfile.mkdtemp()
     cards = []
     for i, n in enumerate(names):
-        src = load(n)
+        src = _source(n)
         bg = ImageOps.fit(src, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
         im = Image.blend(bg, Image.new('RGB', (W, H), INK), 0.35)
         pw = 1000; ph = int(src.height * pw / src.width)
@@ -96,11 +112,23 @@ def slideshow(names, hook, hook_ar, title, price, out, secs_per=2.4):
         im.paste(rounded(pic, 30), (40, 250), rounded(pic, 30))
         d = ImageDraw.Draw(im)
         d.text((W // 2, 150), 'VYBE', font=font('head', 64), fill=PAPER, anchor='mm')
+        lab = labels[i] if labels and i < len(labels) else None
         if i == 0:
-            hf = font('head', 62); y = 1660
+            sz = 62
+            while sz > 40 and len(wrap(d, hook.upper(), font('head', sz), 1000)) > 2:
+                sz -= 4
+            hf = font('head', sz); y = 1660
             for line in wrap(d, hook.upper(), hf, 1000)[:2]:
-                d.text((W // 2, y), line, font=hf, fill=PAPER, anchor='mm', stroke_width=3, stroke_fill=INK); y += 72
+                d.text((W // 2, y), line, font=hf, fill=PAPER, anchor='mm', stroke_width=3, stroke_fill=INK); y += sz + 10
             ar_draw(d, (W // 2, y + 16), hook_ar, 44, PAPER, anchor='mm')
+        if lab and lab[0]:
+            lf = font('head', 58)
+            tw = d.textlength(lab[0].upper(), font=lf)
+            ly = 1660 if i else 330
+            d.rounded_rectangle([W // 2 - tw / 2 - 34, ly - 50, W // 2 + tw / 2 + 34, ly + 50], 22, fill=TERRA)
+            d.text((W // 2, ly), lab[0].upper(), font=lf, fill=PAPER, anchor='mm')
+            if i and len(lab) > 1 and lab[1]:
+                ar_draw(d, (W // 2, ly + 100), lab[1], 46, PAPER, anchor='mm')
         pth = os.path.join(tmp, f'{i}.png'); im.save(pth); cards.append(pth)
     cards.append(end_card(title, price, os.path.join(tmp, 'end.png')))
     return cards_to_video(cards, out, secs_per)

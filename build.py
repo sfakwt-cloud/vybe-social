@@ -50,7 +50,8 @@ def build_flow(day, p, out, vid):
     if day.get('video'):
         flowrender.reel(day['video'], title, price, vid)
     else:
-        flowrender.slideshow(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid)
+        flowrender.slideshow(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid,
+                              secs_per=day.get('secs', 2.4), labels=day.get('labels'))
     fmt = day['ig_format']
     if fmt == 'reel':
         return [vid]
