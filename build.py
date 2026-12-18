@@ -20,9 +20,9 @@ def load_days():
     return days
 
 
-OFFER = '1 for 5.99 KWD · 2 for 9.99 KWD'
-OFFER_AR = 'حبة بـ ٥٫٩٩ د.ك · حبتين بـ ٩٫٩٩ د.ك'
-PRICE_PILL = '5.99 KWD · 2 for 9.99'
+OFFER = '1 for 5.990 KWD · 2 for 9.990 KWD'
+OFFER_AR = 'حبة بـ ٥٫٩٩٠ د.ك · حبتين بـ ٩٫٩٩٠ د.ك'
+PRICE_PILL = '5.990 KWD · 2 for 9.990 KWD'
 
 
 def product_line(day, p):

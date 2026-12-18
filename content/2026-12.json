@@ -23,10 +23,10 @@
    "ig_format": "carousel",
    "headline": "Pick your colour",
    "headline_ar": "اختار لونك",
-   "hook": "10 colours. 2 for 9.99 KWD.",
-   "hook_ar": "١٠ ألوان، حبتين بـ ٩٫٩٩ د.ك",
-   "caption": "Red, green, pink, navy, brown, black, beige and more. Same heavyweight fleece, same 5.99 KWD, or 2 for 9.99 KWD. Swipe and pick yours.",
-   "caption_ar": "أحمر، أخضر، وردي، كحلي، بني، أسود، بيج وغيرها. نفس القماش الثقيل ونفس السعر ٥٫٩٩ د.ك، أو حبتين بـ ٩٫٩٩ د.ك. اسحب واختار لونك.",
+   "hook": "10 colours. 2 for 9.990 KWD.",
+   "hook_ar": "١٠ ألوان، حبتين بـ ٩٫٩٩٠ د.ك",
+   "caption": "Red, green, pink, navy, brown, black, beige and more. Same heavyweight fleece, same 5.990 KWD, or 2 for 9.990 KWD. Swipe and pick yours.",
+   "caption_ar": "أحمر، أخضر، وردي، كحلي، بني، أسود، بيج وغيرها. نفس القماش الثقيل ونفس السعر ٥٫٩٩٠ د.ك، أو حبتين بـ ٩٫٩٩٠ د.ك. اسحب واختار لونك.",
    "images": [
     "flatlays/flatlay-red-1",
     "flatlays/flatlay-green-1",
@@ -36,7 +36,7 @@
     "flatlays/flatlay-black-1",
     "flatlays/flatlay-beige-1"
    ],
-   "price_line": "Plain hoodies · 10 colours · 1 for 5.99 KWD · 2 for 9.99 KWD"
+   "price_line": "Plain hoodies · 10 colours · 1 for 5.990 KWD · 2 for 9.990 KWD"
   },
   {
    "date": "2026-12-08",
@@ -122,8 +122,8 @@
    "ig_format": "single",
    "headline": "Soft pink, soft weekend",
    "headline_ar": "وردي ناعم لويكند ناعم",
-   "hook": "Pink hoodie. 5.99 KWD.",
-   "hook_ar": "هودي وردي بـ ٥٫٩٩ د.ك",
+   "hook": "Pink hoodie. 5.990 KWD.",
+   "hook_ar": "هودي وردي بـ ٥٫٩٩٠ د.ك",
    "caption": "Soft pink fleece with white trousers and fresh sneakers. Weekend sorted.",
    "caption_ar": "وردي ناعم مع بنطلون أبيض وجوتي نظيف. الويكند تمام.",
    "images": [
@@ -140,8 +140,8 @@
    "ig_format": "reel",
    "headline": "The one you live in",
    "headline_ar": "الهودي اللي ما تفصخه",
-   "hook": "5.99 KWD for this?",
-   "hook_ar": "بـ ٥٫٩٩ د.ك بس؟",
+   "hook": "5.990 KWD for this?",
+   "hook_ar": "بـ ٥٫٩٩٠ د.ك بس؟",
    "caption": "No print, no noise. A heavyweight black hoodie that goes with everything you own.",
    "caption_ar": "بدون طبعة وبدون زحمة. هودي أسود ثقيل يمشي مع كل شي عندك.",
    "images": [
@@ -196,8 +196,8 @@
    "headline_ar": "لبس طلعة الليل",
    "hook": "Night drive fit",
    "hook_ar": "لبس مشوار الليل",
-   "caption": "All black, hood up, city lights outside. Plain black hoodie, 5.99 KWD.",
-   "caption_ar": "أسود كامل والكابيشن فوق وأنوار المدينة برا. هودي أسود سادة بـ ٥٫٩٩ د.ك.",
+   "caption": "All black, hood up, city lights outside. Plain black hoodie, 5.990 KWD.",
+   "caption_ar": "أسود كامل والكابيشن فوق وأنوار المدينة برا. هودي أسود سادة بـ ٥٫٩٩٠ د.ك.",
    "images": [
     "photos/black-woman-car-night-1"
    ],
@@ -228,8 +228,8 @@
    "ig_format": "reel",
    "headline": "The neutrals",
    "headline_ar": "الألوان الهادية",
-   "hook": "2 hoodies for 9.99 KWD",
-   "hook_ar": "هوديين بـ ٩٫٩٩ د.ك. اختار الثنين",
+   "hook": "2 hoodies for 9.990 KWD",
+   "hook_ar": "هوديين بـ ٩٫٩٩٠ د.ك. اختار الثنين",
    "caption": "Four quiet colours that go with everything. Which one is yours?",
    "caption_ar": "أربع ألوان هادية تمشي مع كل شي. أي واحد لك؟",
    "images": [
@@ -238,7 +238,7 @@
     "flatlays/flatlay-beige-2",
     "flatlays/flatlay-grey-1"
    ],
-   "price_line": "Plain hoodies · 10 colours · 1 for 5.99 KWD · 2 for 9.99 KWD"
+   "price_line": "Plain hoodies · 10 colours · 1 for 5.990 KWD · 2 for 9.990 KWD"
   },
   {
    "date": "2026-12-19",
@@ -246,8 +246,8 @@
    "ig_format": "reel",
    "headline": "Calm, in every light",
    "headline_ar": "Calm بكل ضو",
-   "hook": "Softest hoodie. 5.99 KWD",
-   "hook_ar": "أنعم هودي بتلبسه. ٥٫٩٩ د.ك",
+   "hook": "Softest hoodie. 5.990 KWD",
+   "hook_ar": "أنعم هودي بتلبسه. ٥٫٩٩٠ د.ك",
    "caption": "On a sunny wall, folded on linen, styled with denim. Same Calm hoodie. Swipe.",
    "caption_ar": "على جدار مشمس، مطوي على قماش، ومع جينز. نفس هودي Calm. اسحب.",
    "images": [
@@ -282,8 +282,8 @@
    "ig_format": "reel",
    "headline": "Red never whispers",
    "headline_ar": "الأحمر ما يسكت",
-   "hook": "Red hoodie. 5.99 KWD",
-   "hook_ar": "هودي أحمر بـ ٥٫٩٩ د.ك، أو حبتين بـ ٩٫٩٩",
+   "hook": "Red hoodie. 5.990 KWD",
+   "hook_ar": "هودي أحمر بـ ٥٫٩٩٠ د.ك، أو حبتين بـ ٩٫٩٩٠",
    "caption": "Deep red fleece with black jeans and white sneakers. Loud in the best way.",
    "caption_ar": "أحمر غامق مع جينز أسود وجوتي أبيض. يلفت النظر بأحلى طريقة.",
    "images": [
@@ -300,8 +300,8 @@
    "ig_format": "reel",
    "headline": "Coffee brown",
    "headline_ar": "بني قهوة",
-   "hook": "Any 2 colours: 9.99 KWD",
-   "hook_ar": "بني قهوة مع أي لون بـ ٩٫٩٩ د.ك",
+   "hook": "Any 2 colours: 9.990 KWD",
+   "hook_ar": "بني قهوة مع أي لون بـ ٩٫٩٩٠ د.ك",
    "caption": "Warm brown with cream trousers and loafers. Winter in one colour.",
    "caption_ar": "بني دافي مع بنطلون كريمي ولوفر. الشتا بلون واحد.",
    "images": [
@@ -318,8 +318,8 @@
    "ig_format": "reel",
    "headline": "Classic grey",
    "headline_ar": "رمادي كلاسيك",
-   "hook": "Grey hoodie. 5.99 KWD",
-   "hook_ar": "الهودي الرمادي اللي الكل يحتاجه. ٥٫٩٩ د.ك",
+   "hook": "Grey hoodie. 5.990 KWD",
+   "hook_ar": "الهودي الرمادي اللي الكل يحتاجه. ٥٫٩٩٠ د.ك",
    "caption": "Light grey with denim and headphones. The hoodie you reach for first.",
    "caption_ar": "رمادي فاتح مع جينز وسماعات. أول هودي تمد يدك له.",
    "images": [
@@ -336,8 +336,8 @@
    "ig_format": "reel",
    "headline": "The gift guide",
    "headline_ar": "دليل الهدايا",
-   "hook": "Gift: 2 for 9.99 KWD",
-   "hook_ar": "هدية: حبتين بـ ٩٫٩٩ د.ك",
+   "hook": "Gift: 2 for 9.990 KWD",
+   "hook_ar": "هدية: حبتين بـ ٩٫٩٩٠ د.ك",
    "caption": "Via Milano, Calm, Paris or Vintage Vibes. Four printed hoodies that make easy gifts.",
    "caption_ar": "Via Milano أو Calm أو Paris أو Vintage Vibes. أربع هوديات مطبوعة هدية سهلة وحلوة.",
    "images": [
@@ -347,7 +347,7 @@
     "flatlays/flatlay-vintage-front-1"
    ],
    "title": "Printed hoodies",
-   "price_line": "Printed hoodies · 1 for 5.99 KWD · 2 for 9.99 KWD"
+   "price_line": "Printed hoodies · 1 for 5.990 KWD · 2 for 9.990 KWD"
   },
   {
    "date": "2026-12-25",
@@ -355,8 +355,8 @@
    "ig_format": "reel",
    "headline": "Green, two ways",
    "headline_ar": "الأخضر بطريقتين",
-   "hook": "Green + white: 9.99 KWD",
-   "hook_ar": "أخضر ولا أبيض؟ خذ الثنين بـ ٩٫٩٩ د.ك",
+   "hook": "Green + white: 9.990 KWD",
+   "hook_ar": "أخضر ولا أبيض؟ خذ الثنين بـ ٩٫٩٩٠ د.ك",
    "caption": "Sage green in the park, then folded with cream trousers. Swipe.",
    "caption_ar": "أخضر هادي بالحديقة، وبعدين مع بنطلون كريمي. اسحب.",
    "images": [
@@ -375,8 +375,8 @@
    "ig_format": "reel",
    "headline": "Clean white",
    "headline_ar": "أبيض نظيف",
-   "hook": "White hoodie. 5.99 KWD",
-   "hook_ar": "أبيض نظيف. ٥٫٩٩ د.ك، حبتين بـ ٩٫٩٩",
+   "hook": "White hoodie. 5.990 KWD",
+   "hook_ar": "أبيض نظيف. ٥٫٩٩٠ د.ك، حبتين بـ ٩٫٩٩٠",
    "caption": "Bright white fleece with blue denim. Simple and fresh.",
    "caption_ar": "أبيض ناصع مع جينز أزرق. بسيط ومنعش.",
    "images": [
@@ -394,10 +394,10 @@
    "ig_format": "reel",
    "headline": "Vintage Vibes",
    "headline_ar": "فينتج فايبز",
-   "hook": "Vintage Vibes for 5.99 KWD",
-   "hook_ar": "فينتج فايبز بـ ٥٫٩٩ د.ك",
-   "caption": "Brown Vintage Vibes hoodie with the Royal Club crest, styled with cargo trousers. Grab one, or pair it with any colour for 9.99 KWD.",
-   "caption_ar": "هودي Vintage Vibes البني مع شعار Royal Club وبنطلون كارغو. خذه، أو اجمعه مع أي لون بـ ٩٫٩٩ د.ك.",
+   "hook": "Vintage Vibes for 5.990 KWD",
+   "hook_ar": "فينتج فايبز بـ ٥٫٩٩٠ د.ك",
+   "caption": "Brown Vintage Vibes hoodie with the Royal Club crest, styled with cargo trousers. Grab one, or pair it with any colour for 9.990 KWD.",
+   "caption_ar": "هودي Vintage Vibes البني مع شعار Royal Club وبنطلون كارغو. خذه، أو اجمعه مع أي لون بـ ٩٫٩٩٠ د.ك.",
    "images": [
     "photos/vintage-front-souq-car-2",
     "flatlays/flatlay-vintage-front-1",
@@ -415,8 +415,8 @@
    "ig_format": "reel",
    "headline": "Beige on beige",
    "headline_ar": "بيج على بيج",
-   "hook": "Beige + black: 9.99 KWD",
-   "hook_ar": "بيج وأسود بـ ٩٫٩٩ د.ك",
+   "hook": "Beige + black: 9.990 KWD",
+   "hook_ar": "بيج وأسود بـ ٩٫٩٩٠ د.ك",
    "caption": "Warm beige with sneakers and a good book. Calm days only.",
    "caption_ar": "بيج دافي مع جوتي وكتاب حلو. أيام رايقة بس.",
    "images": [
@@ -433,8 +433,8 @@
    "ig_format": "reel",
    "headline": "Black, every day",
    "headline_ar": "أسود كل يوم",
-   "hook": "Black hoodie. 5.99 KWD",
-   "hook_ar": "هودي أسود بـ ٥٫٩٩ د.ك، حبتين بـ ٩٫٩٩",
+   "hook": "Black hoodie. 5.990 KWD",
+   "hook_ar": "هودي أسود بـ ٥٫٩٩٠ د.ك، حبتين بـ ٩٫٩٩٠",
    "caption": "Studio, street or flat on the bed. The black hoodie always works.",
    "caption_ar": "بالستوديو أو بالشارع أو مفرود على السرير. الهودي الأسود دايمًا يزبط.",
    "images": [
@@ -449,8 +449,8 @@
    "ig_format": "reel",
    "headline": "Off-white, all winter",
    "headline_ar": "أوف وايت طول الشتا",
-   "hook": "Off-white for 5.99 KWD? Yes.",
-   "hook_ar": "أوف وايت بـ ٥٫٩٩ د.ك؟ إي نعم",
+   "hook": "Off-white for 5.990 KWD? Yes.",
+   "hook_ar": "أوف وايت بـ ٥٫٩٩٠ د.ك؟ إي نعم",
    "caption": "Off-white fleece with denim and sneakers. Goes with everything in your closet.",
    "caption_ar": "أوف وايت مع جينز وجوتي. يمشي مع كل شي بالكبت.",
    "images": [
@@ -467,8 +467,8 @@
    "ig_format": "reel",
    "headline": "Goodbye 2026",
    "headline_ar": "باي باي ٢٠٢٦",
-   "hook": "2 hoodies, 9.99 KWD",
-   "hook_ar": "ودّع ٢٠٢٦ بهوديين بـ ٩٫٩٩ د.ك",
+   "hook": "2 hoodies, 9.990 KWD",
+   "hook_ar": "ودّع ٢٠٢٦ بهوديين بـ ٩٫٩٩٠ د.ك",
    "caption": "Thank you for an amazing first season. Here are our favourite Vybe looks. See you in 2027.",
    "caption_ar": "شكرًا على أول موسم رهيب. هذي أحلى لوكات Vybe. نشوفكم ٢٠٢٧.",
    "images": [
@@ -479,7 +479,7 @@
     "photos/green-park-karak-1"
    ],
    "title": "Vybe hoodies",
-   "price_line": "Hoodies · 1 for 5.99 KWD · 2 for 9.99 KWD"
+   "price_line": "Hoodies · 1 for 5.990 KWD · 2 for 9.990 KWD"
   }
  ]
 }

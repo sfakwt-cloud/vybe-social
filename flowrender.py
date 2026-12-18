@@ -65,11 +65,18 @@ def end_card(title, price, path):
     im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
     d.text((W // 2, 560), 'VYBE', font=font('head', 150), fill=INK, anchor='mm')
     d.text((W // 2, 800), title.upper(), font=font('head2', 52), fill=INK, anchor='mm')
-    d.text((W // 2, 900), price, font=font('head', 80 if len(price) < 12 else 58), fill=TERRA, anchor='mm')
-    ar_draw(d, (W // 2, 1040), 'اطلب عبر الواتساب · توصيل لكل الكويت', 46, INK, anchor='mm')
-    d.rounded_rectangle([140, 1160, W - 140, 1280], 20, fill=INK)
-    d.text((W // 2, 1220), 'WHATSAPP +965 6968 1878', font=font('bodyb', 40), fill=PAPER, anchor='mm')
-    d.text((W // 2, 1370), 'Delivery across Kuwait · Order on WhatsApp', font=font('body', 32), fill=MUTED, anchor='mm')
+    lines = [l.strip() for l in price.split('·')]
+    if len(lines) == 2 and not lines[0].lower().startswith('1 '):
+        lines[0] = '1 for ' + lines[0]
+    for i, l in enumerate(lines):
+        size = 80
+        while size > 36 and d.textlength(l, font=font('head', size)) > W - 140:
+            size -= 4
+        d.text((W // 2, 900 + i * 95 - (len(lines) - 1) * 20), l, font=font('head', size), fill=TERRA, anchor='mm')
+    ar_draw(d, (W // 2, 1040 + 60 * (len(lines) > 1)), 'اطلب عبر الواتساب · توصيل لكل الكويت', 46, INK, anchor='mm')
+    d.rounded_rectangle([140, 1160 + 60 * (len(lines) > 1), W - 140, 1280 + 60 * (len(lines) > 1)], 20, fill=INK)
+    d.text((W // 2, 1220 + 60 * (len(lines) > 1)), 'WHATSAPP +965 6968 1878', font=font('bodyb', 40), fill=PAPER, anchor='mm')
+    d.text((W // 2, 1370 + 60 * (len(lines) > 1)), 'Delivery across Kuwait · Order on WhatsApp', font=font('body', 32), fill=MUTED, anchor='mm')
     im.save(path)
     return path
 
