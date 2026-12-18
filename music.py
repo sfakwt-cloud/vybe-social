@@ -133,9 +133,22 @@ def make(name, bpm, root, prog, secs=32, seed=1):
     return out
 
 
+TREND = ['phonk', 'afro_house', 'jersey_club', 'uk_garage', 'deep_house', 'sunset_pop', 'night_drive']
+
+
+BPM = {'phonk': 128, 'jersey_club': 142, 'afro_house': 122, 'uk_garage': 132, 'deep_house': 122,
+       'lofi_glow': 92, 'night_drive': 116, 'sunset_pop': 104}
+
+
+def bpm(date):
+    return BPM[os.path.basename(pick(date))[6:-4]]
+
+
 def pick(date):
-    files = sorted(f for f in os.listdir(DIR) if f.startswith('track_'))
-    return os.path.join(DIR, files[int(hashlib.md5(date.encode()).hexdigest(), 16) % len(files)])
+    """A different track each day, rotating through the trend-style tracks first."""
+    import datetime as dt
+    i = dt.date.fromisoformat(date).toordinal()
+    return os.path.join(DIR, f'track_{TREND[(i + 1) % len(TREND)]}.m4a')
 
 
 def add_music(video, date, keep_clip_audio=0.25):
@@ -156,3 +169,131 @@ def add_music(video, date, keep_clip_audio=0.25):
 if __name__ == '__main__':
     for i, (name, bpm, root, prog) in enumerate(TRACKS):
         print(make(name, bpm, root, prog, seed=i + 1))
+
+
+# ---- trend-style tracks (the genres behind most fashion TikToks/Reels right now) ----
+
+def _sq(f, n):
+    t = np.arange(n) / SR
+    return np.sign(np.sin(2 * np.pi * f * t))
+
+
+def _808(f0, n, glide_to=None):
+    t = np.arange(n) / SR
+    f = np.full(n, f0) if glide_to is None else f0 + (glide_to - f0) * np.minimum(1, t / 0.12)
+    f = f * (1 + 1.5 * np.exp(-t * 40))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.2)
+    return np.tanh(x * 2.5)
+
+
+def _cowbell(f, n):
+    t = np.arange(n) / SR
+    x = (_sq(f, n) + _sq(f * 1.48, n)) * 0.5
+    return lowpass(x, 3) * np.exp(-t * 14)
+
+
+def _tom(f, n):
+    t = np.arange(n) / SR
+    ff = f * (1 + 0.6 * np.exp(-t * 30))
+    return np.sin(2 * np.pi * np.cumsum(ff) / SR) * np.exp(-t * 9)
+
+
+def _log(f, n):
+    t = np.arange(n) / SR
+    ff = f * (1 + 0.8 * np.exp(-t * 25))
+    x = np.sin(2 * np.pi * np.cumsum(ff) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(ff) / SR)
+    return np.tanh(1.8 * x * np.exp(-t * 6))
+
+
+def _mallet(f, n):
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 30)) * np.exp(-t * 8)
+
+
+def _finish(name, mix):
+    n = len(mix)
+    mix /= np.percentile(np.abs(mix), 99.5) + 1e-9
+    mix = np.tanh(mix * 1.3)
+    mix *= 0.89 / (np.max(np.abs(mix)) + 1e-9)
+    fade = int(0.8 * SR)
+    mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    os.makedirs(DIR, exist_ok=True)
+    wav = os.path.join(tempfile.mkdtemp(), name + '.wav')
+    with wave.open(wav, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((mix * 32767).astype('<i2').tobytes())
+    out = os.path.join(DIR, f'track_{name}.m4a')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-c:a', 'aac', '-b:a', '192k', out], check=True)
+    return out
+
+
+def make_trend(style, secs=32, seed=7):
+    rng = np.random.default_rng(seed)
+    bpm = {'phonk': 128, 'jersey_club': 142, 'afro_house': 122, 'uk_garage': 132}[style]
+    beat = 60 / bpm; s16 = beat / 4
+    n = int(secs * SR); mix = np.zeros((n, 2))
+    def add(sig, start, pan=0.0, vol=1.0):
+        i = int(start * SR)
+        if i >= n: return
+        sig = sig[: n - i] * vol
+        mix[i:i + len(sig), 0] += sig * (1 - max(pan, 0)); mix[i:i + len(sig), 1] += sig * (1 + min(pan, 0))
+    bars = int(secs / (4 * beat)) + 1
+    root = {'phonk': 37, 'jersey_club': 41, 'afro_house': 45, 'uk_garage': 43}[style]
+    prog = {'phonk': [0, 0, 3, 1], 'jersey_club': [0, 8, 3, 10], 'afro_house': [0, 5, 3, 7], 'uk_garage': [0, 8, 10, 5]}[style]
+    for b in range(bars):
+        t0 = b * 4 * beat; r = root + prog[b % 4]
+        if style == 'phonk':
+            for k in (0, 6, 10):
+                add(_808(midi(r), int(0.45 * SR), midi(r - 2) if k == 10 else None), t0 + k * s16, vol=0.9)
+            add(kick(int(0.25 * SR)), t0, vol=0.6)
+            for k in (4, 12): add(clap(int(0.25 * SR), rng), t0 + k * s16, vol=0.7)
+            for k in range(16):
+                add(hat(int(0.03 * SR), rng), t0 + k * s16, pan=0.2, vol=0.35 if k % 2 else 0.5)
+                if b % 2 and k in (13, 14, 15):
+                    add(hat(int(0.02 * SR), rng), t0 + k * s16 + s16 / 2, pan=0.2, vol=0.3)
+            mel = [0, 0, 7, 0, 5, 0, 3, 5, 0, 0, 7, 0, 10, 7, 5, 3]
+            for k, st in enumerate(mel):
+                if k % 4 != 1:
+                    add(_cowbell(midi(r + 36 + st), int(0.14 * SR)), t0 + k * s16, pan=-0.2, vol=0.28)
+        elif style == 'jersey_club':
+            for k in (0, 3, 6, 8, 10, 13, 14) if b % 2 == 0 else (0, 3, 6, 8, 11, 12, 14):
+                add(kick(int(0.22 * SR)), t0 + k * s16, vol=0.85)
+            for k in (4, 12): add(clap(int(0.3 * SR), rng), t0 + k * s16, vol=0.75)
+            for k in range(16):
+                if k % 2: add(hat(int(0.03 * SR), rng), t0 + k * s16, pan=0.3, vol=0.35)
+            chord = [r + 24, r + 27, r + 31]
+            for k in (0, 3, 6, 10, 12):
+                L = int(0.18 * SR)
+                st = sum(lowpass(saw(midi(c), L, 0.01), 5) for c in chord) / 3
+                add(st * env(L, 0.003, 0.08), t0 + k * s16, pan=0.25 if k % 2 else -0.25, vol=0.45)
+            add(lowpass(saw(midi(r), int(4 * beat * SR)), 20) * 0.3, t0, vol=0.6)
+        elif style == 'afro_house':
+            for k in range(4): add(kick(int(0.35 * SR)), t0 + k * beat, vol=0.8)
+            for k in (4, 12): add(clap(int(0.2 * SR), rng), t0 + k * s16, vol=0.35)
+            for k in range(16):
+                add(hat(int(0.05 * SR), rng), t0 + k * s16, pan=-0.35, vol=0.45 if k % 4 == 2 else 0.22)
+            for k, f in ((3, 220), (6, 165), (7, 196), (11, 220), (14, 147)):
+                add(_tom(f, int(0.25 * SR)), t0 + k * s16, pan=0.4, vol=0.35)
+            for k, st in ((0, 0), (3, 0), (6, 7), (10, 5), (12, 3)):
+                add(_log(midi(r - 12 + st), int(0.3 * SR)), t0 + k * s16, vol=0.55)
+            for k, st in enumerate([12, 15, 19, 22, 19, 15, 24, 19]):
+                if rng.random() < 0.7:
+                    add(_mallet(midi(r + 12 + st), int(0.3 * SR)), t0 + k * 2 * s16 + s16, pan=0.3 * (-1) ** k, vol=0.22)
+        else:  # uk_garage 2-step
+            sw = s16 * 0.18
+            for k in (0, 10): add(kick(int(0.3 * SR)), t0 + k * s16, vol=0.85)
+            for k in (4, 12): add(clap(int(0.3 * SR), rng), t0 + k * s16, vol=0.7)
+            for k in range(16):
+                add(hat(int(0.04 * SR), rng), t0 + k * s16 + (sw if k % 2 else 0), pan=0.3, vol=0.3 if k % 2 else 0.4)
+            chord = [r + 12, r + 15, r + 19, r + 22, r + 26]
+            for k in (2, 7, 11):
+                L = int(0.25 * SR)
+                st = sum(np.sin(2 * np.pi * midi(c) * np.arange(L) / SR) + 0.3 * saw(midi(c), L) for c in chord) / 5
+                add(st * env(L, 0.004, 0.12), t0 + k * s16 + sw, pan=-0.2, vol=0.5)
+            for k in (0, 3, 8, 11, 14):
+                L = int(0.3 * SR)
+                add(np.sin(2 * np.pi * midi(r - 12) * np.arange(L) / SR) * env(L, 0.005, 0.2), t0 + k * s16, vol=0.8)
+    ph = (np.arange(n) / SR % beat) / beat
+    if style != 'phonk':
+        mix *= (0.6 + 0.4 * np.minimum(1, ph * 4))[:, None] ** 0.5
+    return _finish(style, mix)

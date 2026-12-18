@@ -246,35 +246,35 @@
    "ig_format": "reel",
    "headline": "Calm, in every light",
    "headline_ar": "Calm بكل ضو",
-   "hook": "Wearing vs styling",
-   "hook_ar": "لبس عادي ولا ستايل؟",
-   "caption": "Wearing vs styling: same Calm hoodie, two moods. Which one are you, 1 or 2? Tell us in the comments.",
-   "caption_ar": "لبس عادي ولا ستايل؟ نفس هودي Calm بمودين. إنت أي واحد، ١ ولا ٢؟ قول لنا بالتعليقات.",
+   "hook": "Drop 01 just landed",
+   "hook_ar": "الدروب الأول وصل",
+   "caption": "Drop 01 just landed. 10 plain colours and 4 prints. Which one is yours? Comment the colour and we will hold it for you.",
+   "caption_ar": "الدروب الأول وصل. ١٠ ألوان سادة و٤ طبعات. أي واحد لك؟ اكتب اللون بالتعليقات ونحجزه لك.",
    "images": [
     "photos/calm-sunny-wall-1",
     "photos/calm-flatlay-1",
     "flatlays/flatlay-calm-2"
    ],
    "tt_images": [
+    "flatlays/flatlay-black-1",
     "flatlays/flatlay-calm-2",
-    "photos/calm-sunny-wall-1",
-    "photos/calm-flatlay-1"
+    "flatlays/flatlay-red-1",
+    "flatlays/flatlay-vintage-back-1",
+    "flatlays/flatlay-grey-1",
+    "flatlays/flatlay-paris-1",
+    "flatlays/flatlay-green-1",
+    "flatlays/flatlay-navy-1",
+    "flatlays/flatlay-via-milano-1",
+    "flatlays/flatlay-pink-1",
+    "flatlays/flatlay-brown-1",
+    "flatlays/flatlay-white-1",
+    "flatlays/flatlay-vintage-front-1",
+    "flatlays/flatlay-beige-2",
+    "flatlays/flatlay-offwhite-1"
    ],
-   "secs": 1.8,
-   "labels": [
-    [
-     "5.990 KWD",
-     ""
-    ],
-    [
-     "Wearing",
-     "لبس"
-    ],
-    [
-     "Styling",
-     "ستايل"
-    ]
-   ]
+   "format": "drop",
+   "title": "Drop 01 hoodies",
+   "price_line": "Hoodies · 1 for 5.990 KWD · 2 for 9.990 KWD"
   },
   {
    "date": "2026-12-20",

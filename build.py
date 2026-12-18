@@ -47,7 +47,9 @@ def build_flow(day, p, out, vid):
     price = day.get('price') or PRICE_PILL
     title = day.get('title') or p['name']
     imgs = day.get('images', [])
-    if day.get('video'):
+    if day.get('format') == 'drop':
+        flowrender.drop(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid, bpm=music.bpm(day['date']))
+    elif day.get('video'):
         flowrender.reel(day['video'], title, price, vid)
     else:
         flowrender.slideshow(day.get('tt_images') or imgs, day['hook'], day['hook_ar'], title, price, vid,
